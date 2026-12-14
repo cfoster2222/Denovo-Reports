@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prosper Walmart Weekly Report (sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A3A; --navy-2:#2A3B4E; --teal:#1F8A84; --teal-deep:#12605C;
+  --mint:#A8DCD4; --mint-soft:#D5EEEA; --mist:#EEF6F4; --sand:#F7F2E8;
+  --slate:#E8ECF0; --slate-2:#D3D9DF; --forest:#2E6B3A; --rust:#B4471F;
+  --ink:#1A1F24; --white:#FFFFFF; --gray:#56606A; --gray-light:#A9B3BC;
+  --line:1.5px solid var(--ink); --radius:18px; --radius-pill:999px;
+  --font:'Inter Tight', Arial, sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left))}
+section{border-bottom:var(--line)}
+.label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.sec-label{display:flex;align-items:center;gap:10px}
+.sec-label::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--teal);flex:0 0 auto}
+.bg-navy .sec-label::before{background:var(--mint)}
+.title{font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+.cover-title{font-size:clamp(40px,8vw,72px)}
+.h1{font-size:clamp(30px,6vw,48px)}
+.sub{font-size:clamp(17px,2.2vw,20px);margin:12px 0 0;max-width:65ch}
+.muted{color:var(--gray)}
+.pill{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:var(--line);border-radius:var(--radius-pill);padding:4px 12px;white-space:nowrap;background:var(--white)}
+.card{background:var(--white);border:var(--line);border-radius:var(--radius);padding:16px}
+.card.ink{background:var(--navy-2);color:var(--white);border-color:var(--gray)}
+.card.ink .muted{color:var(--gray-light)}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{border-top:6px solid var(--teal)}
+.kpi .num{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.05;margin-top:8px;font-weight:500}
+.kpi .cap{font-size:14px;margin-top:6px}
+.up{color:var(--forest);font-weight:700}.down{color:var(--rust);font-weight:700}
+.card.ink .up,.bg-navy .up{color:#9EE0B4}.card.ink .down,.bg-navy .down{color:#FFA98A}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(20px,env(safe-area-inset-left));border-bottom:var(--line);background:var(--navy);color:var(--white)}
+header.top .brand{display:flex;align-items:center;gap:12px}
+.wordmark{font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1;color:var(--white);display:flex;align-items:center;gap:10px}
+.wordmark::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--mint);border:1.5px solid var(--white)}
+.tag{display:none;color:var(--mint)}
+.bg-mint{background:var(--mint)}.bg-mist{background:var(--mist)}.bg-sand{background:var(--sand)}.bg-slate{background:var(--slate)}.bg-white{background:var(--white)}
+.bg-navy{background:var(--navy);color:var(--white)}.bg-mintsoft{background:var(--mint-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs+.tabs{margin-top:8px}
+.tab{font-family:var(--font);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 18px;border:var(--line);border-radius:var(--radius-pill);background:var(--white);color:var(--ink);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--navy);color:var(--mint);border-color:var(--navy)}
+.tab:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);font-size:9px;font-weight:600;fill:var(--ink);text-transform:uppercase}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:var(--line);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{font-weight:700;font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:10px 12px;border-bottom:var(--line);background:var(--mint-soft);white-space:nowrap}
+td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--slate-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even) td{background:#F8FBFA}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+td:first-child{background:var(--white);font-weight:600}
+th.sel{background:var(--mint)}
+td.sel,tbody tr:nth-child(even) td.sel{background:#E9F6F3}
+tr.grp td,tbody tr.grp td{background:var(--slate);font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+tr.flag td,tbody tr.flag td,tbody tr.flag td.sel,tr.flag td:first-child{background:#FDECE4}
+td.desc{white-space:normal;min-width:240px;max-width:340px}
+td .sm{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.tile{flex:0 0 44px;width:44px;height:32px;display:grid;place-items:center;border:var(--line);border-radius:8px}
+.tile svg{width:18px;height:18px}
+.note{font-size:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border:1.2px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:0;border:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar-track{height:22px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);border-right:1.5px solid var(--ink);border-radius:6px}
+.bg-navy .bar-fill,.card.ink .bar-fill{background:var(--mint)}
+.source{display:inline-block;margin-top:14px;font-size:12px;color:var(--gray)}
+footer{padding:20px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;background:var(--navy);color:var(--white)}
+footer .muted{color:var(--gray-light)}
+@media (min-width:640px){
+  .wrap{padding-top:48px;padding-bottom:56px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .tag{display:block}
+}
+@media (min-width:1024px){
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="wordmark">Prosper</span>
+  </div>
+  <div class="label tag">Prosper Walmart weekly</div>
+</header>
+
+<!-- COVER: mint. Pill names the retailer, title states the headline finding with a number. -->
+<section class="bg-mint">
+  <div class="wrap">
+    <span class="pill">Retailer × Prosper</span>
+    <h1 class="title cover-title" style="margin-top:16px">Week NN: headline finding with a number</h1>
+    <p class="sub">Period covered and dates. One or two plain sentences on what drove it.</p>
+    <div class="kpis" style="margin-top:28px" id="heroKpis"></div>
+    <span class="source">Source: Prosper Cortex</span>
+  </div>
+</section>
+
+<!-- NUMBERED SECTION on mist: label, title, sub, tabs, KPI tiles, table -->
+<section class="bg-mist">
+  <div class="wrap">
+    <div class="label sec-label">01 · Scorecard</div>
+    <h2 class="title h1" style="margin-top:10px">Section title as a statement</h2>
+    <p class="sub">What the reader can do here, in one sentence.</p>
+    <div class="tabs" role="group" aria-label="Category" id="catTabs"></div>
+    <div class="kpis" id="scoreKpis" style="margin-top:16px"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="scoreTable"></table></div>
+    <p class="note muted" style="margin-top:10px">Footnote on how numbers are shown.</p>
+  </div>
+</section>
+
+<!-- CHART SECTION on sand: chart lives in a white card with a label and legend -->
+<section class="bg-sand">
+  <div class="wrap">
+    <div class="label sec-label">02 · Trend</div>
+    <h2 class="title h1" style="margin-top:10px">Trend statement</h2>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Chart label · TY vs LY</div>
+      <svg class="chart" id="trendChart" viewBox="0 0 640 260" role="img" aria-label="Chart"></svg>
+      <div class="legend"><span><i style="background:var(--teal)"></i>This year</span><span><i class="ln"></i>Last year</span></div>
+      <p class="note muted" id="trendDetail" style="margin:6px 0 0">Tap a bar for detail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES SECTION on slate: icon-tile note cards in a 2-col grid -->
+<section class="bg-slate">
+  <div class="wrap">
+    <div class="label sec-label">03 · Notes</div>
+    <h2 class="title h1" style="margin-top:10px">What to watch</h2>
+    <div class="grid" style="margin-top:16px" id="notes"></div>
+  </div>
+</section>
+
+<!-- DARK SECTION on navy: mint labels, ink cards, mint bars -->
+<section class="bg-navy">
+  <div class="wrap">
+    <div class="label sec-label" style="color:var(--mint)">04 · Channel</div>
+    <h2 class="title h1" style="margin-top:10px">Dark section title</h2>
+    <p class="sub" style="color:var(--slate-2)">Context line.</p>
+    <div class="card ink" style="margin-top:16px">
+      <div class="label" style="color:var(--mint)">Mix by category</div>
+      <div class="bars" id="mixBars"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Prosper · Prosper Walmart weekly · Sample data</div>
+  <div class="muted">Confidential &amp; Proprietary</div>
+</footer>
+
+<script>
+{
+const D={"hero": [["POS sales", "$412.6K", 0.18, 350000], ["Units", "9,842", 0.11, 8866], ["In-stock", "97.4%", null, null], ["Stores selling", "3,118", 0.04, 2998]], "weeks": [["W40", 31, 29], ["W41", 34, 30], ["W42", 38, 33], ["W43", 36, 35], ["W44", 42, 34], ["W45", 47, 38], ["W46", 44, 40], ["W47", 52, 41]], "rows": [["2-Person Hammock", "ITEM-1001", 184.2, 0.22, 0.981], ["Folding Camp Chair", "ITEM-1002", 126.4, 0.31, 0.992], ["Camp Table", "ITEM-1003", 61.8, -0.08, 0.0], ["Sling Chair", "ITEM-1004", 40.2, 0.05, 0.965]], "notes": [["Hammocks lead", "Hammock sales are up 22% and now make up 45% of the week."], ["Table out of stock", "The camp table sold zero units in 38 stores with no inventory."]], "mix": [["Hammocks", 0.45], ["Chairs", 0.4], ["Tables", 0.15]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f$=n=>n==null?"—":n<0?"−"+f$(-n):(Math.abs(n)>=1e6?"$"+(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?"$"+(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":"$"+n.toFixed(2));
+const fN=n=>n==null?"—":Math.round(n).toLocaleString("en-US");
+const fP=n=>n==null?"—":(n*100).toFixed(1)+"%";
+const fD=(n,d=1)=>n==null?"—":n.toFixed(d);
+const chg=(v,ly)=>{ if(v==null)return '<span class="muted">n/m</span>';
+  if(ly!=null&&ly<=0)return '<span class="muted">n/m</span>';
+  const c=v>=0?"up":"down"; const s=Math.abs(v)>=10?(v>0?"+":"−")+Math.round(Math.abs(v)+1)+"×":(v>0?"+":"−")+Math.abs(v*100).toFixed(0)+"%";
+  return `<span class="${c}">${s}</span>`;};
+const chgB=v=>v==null?'<span class="muted">n/m</span>':`<span class="${v>=0?"up":"down"}">${v>=0?"+":"−"}${(Math.abs(v)/100).toFixed(1)} pts</span>`;
+const tile=(l,n,c)=>`<div class="card kpi"><div class="label">${l}</div><div class="num">${n}</div><div class="cap">${c}</div></div>`;
+const fmtMetric=(m,v)=>{
+  if(v==null)return"—";
+  if(/%/.test(m))return fP(v);
+  if(/Sales|\$|Receipts|Inventory at|Return/.test(m)&&!/Per Traited/.test(m))return f$(v);
+  if(/Per Traited|AUR/.test(m))return /Units/.test(m)?fD(v,3):"$"+v.toFixed(2);
+  if(/Units|Placements/.test(m))return fN(v);
+  return fD(v,2);
+};
+
+$("heroKpis").innerHTML=D.hero.map(([l,n,c,ly])=>tile(l,n,c==null?'<span class="muted">vs LY n/a</span>':chg(c,ly)+' vs LY')).join("");
+document.querySelector(".cover-title").textContent="Sample: POS sales up 18% on last year";
+document.querySelector(".bg-mint .sub").textContent="Sample data only. Hammocks drove most of the gain.";
+const cats=["Overall","Hammocks","Chairs"];
+$("catTabs").innerHTML=cats.map((c,i)=>`<button class="tab" aria-pressed="${i==0}">${c}</button>`).join("");
+$("scoreKpis").innerHTML=tile("L4W sales","$1.48M",chg(0.14,1)+" vs LY")+tile("AUR","$41.92",chg(0.03,1)+" vs LY")+tile("In-stock","97.4%",chgB(240)+" vs LY")+tile("Returns","2.1%",chgB(-30)+" vs LY");
+$("scoreTable").innerHTML='<thead><tr><th>Item</th><th>Sales</th><th class="sel">vs LY</th><th>In-stock</th></tr></thead><tbody><tr class="grp"><td colspan="4">Top items</td></tr>'+
+ D.rows.map(r=>`<tr class="${r[4]==0?'flag':''}"><td class="desc">${esc(r[0])}<span class="sm">${esc(r[1])}</span></td><td>${f$(r[2]*1000)}</td><td class="sel">${chg(r[3],1)}</td><td>${fP(r[4])}</td></tr>`).join("")+'</tbody>';
+const W=640,H=230,pad=28,max=60,bw=(W-pad*2)/D.weeks.length;
+let g='';for(let v=0;v<=max;v+=20){const y=H-pad-(v/max)*(H-pad*2);g+=`<line x1="${pad}" x2="${W-pad}" y1="${y}" y2="${y}" stroke="#D3D9DF"/><text x="2" y="${y+3}">$${v}K</text>`}
+const peak=Math.max(...D.weeks.map(w=>w[1]));
+D.weeks.forEach((w,i)=>{const h=(w[1]/max)*(H-pad*2),x=pad+i*bw+6;g+=`<rect data-i="${i}" x="${x}" y="${H-pad-h}" width="${bw-12}" height="${h}" rx="4" fill="${w[1]==peak?'var(--teal-deep)':'var(--teal)'}" stroke="#1A1F24" stroke-width=".8" style="cursor:pointer"/><text x="${x+(bw-12)/2}" y="${H-pad+14}" text-anchor="middle">${w[0]}</text>`});
+g+=`<polyline fill="none" stroke="#1A1F24" stroke-width="1.5" stroke-dasharray="4 3" points="${D.weeks.map((w,i)=>`${pad+i*bw+bw/2},${H-pad-(w[2]/max)*(H-pad*2)}`).join(" ")}"/>`;
+$("trendChart").innerHTML=g;
+$("trendChart").addEventListener("click",e=>{const i=e.target.dataset.i;if(i==null)return;const w=D.weeks[i];$("trendDetail").innerHTML=`${w[0]}: ${f$(w[1]*1000)} TY vs ${f$(w[2]*1000)} LY (${chg(w[1]/w[2]-1,1)})`;});
+const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#1A1F24" stroke-width="2"><path d="M4 16l5-5 4 4 7-7"/></svg>';
+$("notes").innerHTML=D.notes.map((n,i)=>`<div class="card row"><div class="tile" style="background:${i?'#FDECE4':'var(--mint-soft)'}">${ic}</div><div><div class="label">${esc(n[0])}</div><div class="note" style="margin-top:4px">${esc(n[1])}</div></div></div>`).join("");
+$("mixBars").innerHTML=D.mix.map(m=>`<div class="bar-row"><span>${esc(m[0])}</span><div class="bar-track"><div class="bar-fill" style="width:${m[1]*100}%"></div></div><span>${fP(m[1])}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
