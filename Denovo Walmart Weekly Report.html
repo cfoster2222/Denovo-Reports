@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Denovo Walmart Weekly Report</title>
+<meta name="claude:search" content="Denovo weekly Walmart performance report for week 45 of 2026. Charcoal and gold report with KPI tiles, a category and period scorecard, a weekly sales chart against last year, in-stock and inventory views, top items, and Walmart Marketplace results. Also called a retail scorecard or weekly sales recap.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#FFC222; --gold-deep:#E0A100; --gold-soft:#FFE7A3; --cream:#FFF6DC;
+  --sage:#DCE3CC; --sage-deep:#9DB386; --forest:#3F6B2E; --rust:#B4471F;
+  --stone:#F1F0EF; --stone-2:#E0DFDF; --charcoal:#2D2E2D; --ink:#202020;
+  --white:#FFFFFF; --gray:#5F6360; --gray-light:#A8A6A5;
+  --line:1.5px solid var(--ink); --radius:14px; --radius-pill:999px;
+  --font:'Inter Tight', Arial, sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left))}
+section{border-bottom:var(--line)}
+.label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.title{font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+.cover-title{font-size:clamp(40px,8vw,72px)}
+.h1{font-size:clamp(30px,6vw,48px)}
+.sub{font-size:clamp(17px,2.2vw,20px);margin:12px 0 0;max-width:65ch}
+.muted{color:var(--gray)}
+.pill{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:var(--line);border-radius:var(--radius-pill);padding:4px 12px;white-space:nowrap;background:var(--white)}
+.card{background:var(--white);border:var(--line);border-radius:var(--radius);padding:16px}
+.card.ink{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+.card.ink .muted{color:var(--gray-light)}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi .num{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.05;margin-top:8px;font-weight:500}
+.kpi .cap{font-size:14px;margin-top:6px}
+.up{color:var(--forest);font-weight:700}.down{color:var(--rust);font-weight:700}
+.card.ink .up{color:#B8D99A}.card.ink .down{color:#FFA98A}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px max(20px,env(safe-area-inset-left));border-bottom:var(--line);background:var(--charcoal);color:var(--white)}
+header.top img{height:46px;width:auto;display:block}
+.tag{display:none;color:var(--gold)}
+.bg-gold{background:var(--gold)}.bg-cream{background:var(--cream)}.bg-sage{background:var(--sage)}.bg-stone{background:var(--stone)}.bg-white{background:var(--white)}
+.bg-charcoal{background:var(--charcoal);color:var(--white)}.bg-goldsoft{background:var(--gold-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs+.tabs{margin-top:8px}
+.tab{font-family:var(--font);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 18px;border:var(--line);border-radius:var(--radius-pill);background:var(--white);color:var(--ink);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--charcoal);color:var(--gold);border-color:var(--charcoal)}
+.tab:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);font-size:9px;font-weight:600;fill:var(--ink);text-transform:uppercase}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:var(--line);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{font-weight:700;font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:10px 12px;border-bottom:var(--line);background:var(--gold-soft);white-space:nowrap}
+td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--stone-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+td:first-child{background:var(--white);font-weight:600}
+th.sel{background:var(--gold)}
+td.sel{background:#FFFBEB}
+tr.grp td{background:var(--stone);font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+tr.grp td:first-child{background:var(--stone)}
+tr.flag td,tr.flag td:first-child{background:#FDECE4}
+td.desc{white-space:normal;min-width:240px;max-width:340px}
+td .sm{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.tile{flex:0 0 44px;width:44px;height:32px;display:grid;place-items:center;border:var(--line);border-radius:8px}
+.tile svg{width:18px;height:18px}
+.note{font-size:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border:1.2px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:0;border:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar-track{height:22px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-right:1.5px solid var(--ink);border-radius:6px}
+footer{padding:20px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+@media (min-width:640px){
+  .wrap{padding-top:48px;padding-bottom:56px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .tag{display:block}
+}
+@media (min-width:1024px){
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="data:image/webp;base64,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" alt="Denovo">
+  <div class="label tag">Walmart weekly report</div>
+</header>
+
+<section class="bg-gold">
+  <div class="wrap">
+    <span class="pill bg-cream">Walmart × Denovo</span>
+    <h1 class="title cover-title" style="margin-top:16px">Week 45: sales up 83% on last year</h1>
+    <p class="sub">Walmart week 202645, Sat Dec 5 to Fri Dec 11, 2026. Chairs carry the business at 63% of last week's sales. Hammocks ran 33% below last year for the week and 24% below year to date.</p>
+    <div class="kpis" style="margin-top:28px" id="heroKpis"></div>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="wrap">
+    <div class="label">01_Scorecard</div>
+    <h2 class="title h1" style="margin-top:10px">Every KPI, by category and period</h2>
+    <p class="sub">Pick a category and a period. The tiles follow the period. The table shows all four periods side by side.</p>
+    <div class="tabs" role="group" aria-label="Category" id="catTabs"></div>
+    <div class="tabs" role="group" aria-label="Period" id="perTabs"></div>
+    <div class="kpis" id="scoreKpis" style="margin-top:16px"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="scoreTable"></table></div>
+    <p class="note muted" style="margin-top:10px">Percent metrics show the change in points. Growth over 1,000% shows as ×, since Chairs had almost no sales last year. n/m means last year was zero or negative.</p>
+  </div>
+</section>
+
+<section class="bg-stone">
+  <div class="wrap">
+    <div class="label">02_The season</div>
+    <h2 class="title h1" style="margin-top:10px">All 45 weeks beat last year</h2>
+    <p class="sub">Weekly POS sales this year against last year. The July 4 weeks were the peak. Weeks 46 to 52 show last year's sales as the comp still to come.</p>
+    <div class="kpis" id="seasonKpis" style="margin-top:24px"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Weekly POS sales by Walmart week · TY vs LY</div>
+      <svg class="chart" id="wkChart" viewBox="0 0 640 260" role="img" aria-label="Weekly POS sales bar chart"></svg>
+      <div class="legend"><span><i style="background:var(--gold)"></i>This year</span><span><i style="background:var(--gold-deep)"></i>July 4 peak</span><span><i style="background:var(--stone-2)"></i>Last year, weeks still to come</span><span><i class="ln"></i>Last year</span></div>
+      <div class="note muted" style="margin-top:8px">Tap a bar for the week's numbers.</div>
+      <div class="note" id="wkDetail" style="margin-top:6px;font-weight:600"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-sage">
+  <div class="wrap">
+    <div class="label">03_Inventory and in-stock</div>
+    <h2 class="title h1" style="margin-top:10px">In-stock is back to 99%. The year still lags.</h2>
+    <p class="sub">Replenishment in-stock by week, this year against last year. Year-to-date in-stock is 80.9% against 93.2% last year.</p>
+    <div class="kpis" id="invKpis" style="margin-top:24px"></div>
+    <div class="card" style="margin-top:16px">
+      <div class="label">Repl in-stock % by week</div>
+      <svg class="chart" id="isChart" viewBox="0 0 640 220" role="img" aria-label="Weekly in-stock line chart"></svg>
+      <div class="legend"><span><i style="background:var(--forest);height:3px;border:0"></i>This year</span><span><i class="ln"></i>Last year</span></div>
+    </div>
+    <div class="grid" style="margin-top:16px" id="invNotes"></div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="wrap">
+    <div class="label">04_Top items</div>
+    <h2 class="title h1" style="margin-top:10px">Two chairs drive two thirds of the year</h2>
+    <p class="sub">The Comfort Click Chair and the Comfort Click XL made $6.6M of $10.15M year to date.</p>
+    <div class="tabs" role="group" aria-label="Item category" id="itemTabs"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="itemTable"></table></div>
+    <p class="note muted" style="margin-top:10px">Shaded rows were 0% in-stock last week. Four hammocks carry two item numbers each. In three of them the older number is out of stock and the newer one is selling.</p>
+  </div>
+</section>
+
+<section class="bg-charcoal">
+  <div class="wrap">
+    <div class="label" style="color:var(--gold)">05_Marketplace</div>
+    <h2 class="title h1" style="margin-top:10px">Walmart Marketplace: $116K year to date</h2>
+    <p class="sub" style="color:var(--stone-2)">Denovo's own Marketplace listings, outside the 1P store business above.</p>
+    <div class="kpis" id="mpKpis" style="margin-top:24px"></div>
+    <div class="card ink" style="margin-top:16px;border:1.5px solid var(--gray)">
+      <div class="label" style="color:var(--gold)">Seller sales mix by category</div>
+      <div class="bars" id="mixBars"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Denovo · Walmart weekly report · Week 45 · Dec 2026</div>
+  <div class="muted">Confidential &amp; Proprietary</div>
+</footer>
+
+<script>
+{
+const D={"Overall": {"groups": [{"g": "Sales", "rows": [{"m": "POS Sales", "bps": false, "v": [84684.64, 46300.38, 0.829, 304247.24, 154344.05, 0.971, 1735930.33, 632848.19, 1.743, 10150112.74, 4631887.32, 1.191]}, {"m": "POS Units", "bps": false, "v": [2029, 1445, 0.404, 7242, 4709, 0.538, 41239, 17762, 1.322, 278530, 154644, 0.801]}, {"m": "Comp POS Sales", "bps": false, "v": [30426.02, 20482.94, 0.485, 100965.58, 64510.57, 0.565, 605324.82, 359875.74, 0.682, 5910244.73, 3438246.71, 0.719]}, {"m": "AUR", "bps": false, "v": [41.74, 32.04, 0.303, 42.01, 32.78, 0.282, 42.09, 35.63, 0.181, 36.44, 29.95, 0.217]}, {"m": "Sales Per Traited Store Week", "bps": false, "v": [5.23, 2.69, 0.945, 4.7, 2.24, 1.095, 8.25, 2.83, 1.917, 13.62, 5.68, 1.398]}, {"m": "Units Per Traited Store Week", "bps": false, "v": [0.125, 0.084, 0.493, 0.112, 0.068, 0.634, 0.196, 0.079, 1.469, 0.374, 0.19, 0.971]}, {"m": "Store Return $", "bps": false, "v": [0, 0, null, 0, 0, null, 524.16, 185.08, 1.832, 1017.19, 503.98, 1.018]}]}, {"g": "Profitability", "rows": [{"m": "IMU %", "bps": true, "v": [0.54345, 0.38292, 1605, 0.54432, 0.30465, 2397, 0.53663, 0.3793, 1573, 0.50663, 0.41848, 882]}, {"m": "Maintained Margin % of Sales", "bps": true, "v": [0.52631, -1.76748, 22938, 0.52996, -0.62261, 11526, 0.57734, -0.19764, 7750, 0.46638, 0.37005, 963]}, {"m": "Markdown $", "bps": false, "v": [3179.43, 161347.18, -0.98, 9586.92, 205817.77, -0.953, -152517.76, 588220.88, -1.259, 828143.08, 385745.64, 1.147]}, {"m": "Markdown % of Sales", "bps": true, "v": [0.03754, 3.48479, -34473, 0.03151, 1.3335, -13020, -0.08786, 0.92948, -10173, 0.08159, 0.08328, -17]}]}, {"g": "Inventory Efficiency", "rows": [{"m": "Store Retail Turns", "bps": false, "v": [1.32, 0.848, 0.556, 1.197, 0.69, 0.734, 2.087, 0.927, 1.252, 3.277, 2.128, 0.54]}, {"m": "GMROII", "bps": false, "v": [1.531, -2.177, -1.703, 1.4, -0.633, -3.214, 2.654, -0.296, -9.957, 2.971, 1.307, 1.272]}, {"m": "Total Inventory at Retail", "bps": false, "v": [12257863.59, 3229984.49, 2.795, 12294292.39, 3317106.27, 2.706, 12562419.87, 3665220.38, 2.427, 9489947.88, 3981568.93, 1.383]}, {"m": "Store WOS", "bps": false, "v": [41.599, 77.969, -0.466, 32.293, 77.427, -0.583, 19.873, 42.841, -0.536, 14.179, 20.494, -0.308]}, {"m": "Warehouse WOS", "bps": false, "v": [27.264, 1.753, 14.554, 29.426, 1.033, 27.487, 17.358, 4.482, 2.873, 11.049, 6.4, 0.726]}, {"m": "Net Receipts at Retail", "bps": false, "v": [80245.5, 4315.34, 17.595, 398300.42, 185779.9, 1.144, 1962721.94, 1409272.45, 0.393, 13067468.92, 6116730.92, 1.136]}]}, {"g": "Replenishment", "rows": [{"m": "Repl Instock %", "bps": true, "v": [0.99158, 0.96726, 243, 0.99052, 0.96948, 211, 0.96243, 0.97235, -99, 0.80908, 0.93225, -1232]}, {"m": "Valid Item-Store Placements", "bps": false, "v": [16150, 17172, -0.06, 16207, 17177, -0.056, 16225, 17207, -0.057, 36772, 27028, 0.361]}, {"m": "In Full %", "bps": false, "v": [null, null, null, 1, null, null, 0.83784, null, null, 0.40598, null, null]}, {"m": "On Time %", "bps": false, "v": [null, null, null, 0, null, null, 0, null, null, 0, null, null]}]}], "items": [{"d": "Equip Comfort Click Chair - Solid Poly - Teal & Slate", "id": "679397379", "lw": 36716.35, "lwly": 0, "lwu": 740, "ytd": 4406112.02, "ytdly": 0, "ytdu": 94735, "isl": 0.98456, "isy": 0.95117}, {"d": "Equip Comfort Click XL Hard Arm Chair - Solid Poly - Black & Gold", "id": "679397753", "lw": 16716.59, "lwly": 0, "lwu": 283, "ytd": 2231288.36, "ytdly": 0, "ytdu": 37575, "isl": 0.99033, "isy": 0.95}, {"d": "Equip 1P Travel Hammock - Solid - Blue Steel/Stone", "id": "680922498", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 630284.58, "ytdly": 0, "ytdu": 25116, "isl": 0, "isy": 0.7529}, {"d": "Equip Hammock Stand - 48\" Packdown - Gray", "id": "596874221", "lw": 6467.81, "lwly": 4108.27, "lwu": 81, "ytd": 550853.13, "ytdly": 530767.04, "ytdu": 6419, "isl": 0.99022, "isy": 0.90219}, {"d": "Equip 1P Travel Hammock - Print - Vibrant Swirls", "id": "680922502", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 485569.48, "ytdly": 0, "ytdu": 16140, "isl": 0, "isy": 0.85254}, {"d": "Equip 2P Travel Hammock - Print - Filtered Blue Ombre", "id": "596874220", "lw": 95, "lwly": 14328.28, "lwu": 13, "ytd": 305816.26, "ytdly": 968488.73, "ytdu": 21371, "isl": 0, "isy": 0}, {"d": "Equip 1P Travel Hammock - Solid - Blue Steel/Stone", "id": "683611835", "lw": 13917.77, "lwly": 0, "lwu": 551, "ytd": 268305.17, "ytdly": 0, "ytdu": 10674, "isl": 0.99423, "isy": 0.85406}, {"d": "Equip 2P Travel Hammock - Print - Sunset Lines", "id": "680922500", "lw": 1510.61, "lwly": 0, "lwu": 43, "ytd": 227552.34, "ytdly": 0, "ytdu": 6511, "isl": 0.99652, "isy": 0.85613}, {"d": "Equip 2P Travel Hammock - Solid - Turf/Cucumber", "id": "680922511", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 192966.97, "ytdly": 0, "ytdu": 6436, "isl": 0, "isy": 0.73637}, {"d": "Equip 2P Travel Hammock - Print - Groovy Moons", "id": "665312257", "lw": 0, "lwly": 7462.36, "lwu": 0, "ytd": 189598.56, "ytdly": 702489.33, "ytdu": 12589, "isl": 0, "isy": 0}, {"d": "Equip 1P Travel Hammock - Solid - Rust/Sage", "id": "596880172", "lw": 11, "lwly": 17198.56, "lwu": 1, "ytd": 161072.59, "ytdly": 1776956.96, "ytdu": 11539, "isl": 0, "isy": 0}, {"d": "Equip Hammock Straps - Black", "id": "658499027", "lw": 414.22, "lwly": 389.48, "lwu": 28, "ytd": 142139.76, "ytdly": 147830.57, "ytdu": 13938, "isl": 0.99075, "isy": 0.84992}, {"d": "Equip 1P Travel Hammock - Print - Vibrant Swirls", "id": "683611834", "lw": 5874.16, "lwly": 0, "lwu": 194, "ytd": 136979.85, "ytdly": 0, "ytdu": 4555, "isl": 0.9966, "isy": 0.88246}, {"d": "Equip 2P Illuminated Travel Hammock - Light Blue/Dark Blue", "id": "585953644", "lw": 7, "lwly": 1929.77, "lwu": 1, "ytd": 112818.54, "ytdly": 334828.5, "ytdu": 5707, "isl": 0, "isy": 0}, {"d": "Equip 2P Travel Hammock - Solid - Turf/Cucumber", "id": "683611762", "lw": 2825.17, "lwly": 0, "lwu": 93, "ytd": 76007.73, "ytdly": 0, "ytdu": 2526, "isl": 0.99611, "isy": 0.85442}, {"d": "Equip Hammock Bug Net - Gray - Curved Zipper", "id": "577567013", "lw": 0, "lwly": 791.66, "lwu": -1, "ytd": 17863.55, "ytdly": 133464.49, "ytdu": 2220, "isl": 0, "isy": 0}, {"d": "Equip 2P Travel Hammock - Print - Sunset Lines", "id": "683611833", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 6716.99, "ytdly": 0, "ytdu": 194, "isl": 0, "isy": 0.65968}]}, "Hammocks": {"groups": [{"g": "Sales", "rows": [{"m": "POS Sales", "bps": false, "v": [31111.74, 46213.38, -0.327, 103450.51, 154257.05, -0.329, 478449.22, 631595.69, -0.242, 3506346.42, 4627814.62, -0.242]}, {"m": "POS Units", "bps": false, "v": [1003, 1440, -0.303, 3407, 4704, -0.276, 16362, 17736, -0.077, 146100, 154465, -0.054]}, {"m": "Comp POS Sales", "bps": false, "v": [12133.84, 20447.94, -0.407, 35886.08, 64475.57, -0.443, 179969.1, 358852.24, -0.498, 2126325.05, 3434941.15, -0.381]}, {"m": "AUR", "bps": false, "v": [31.02, 32.09, -0.033, 30.36, 32.79, -0.074, 29.24, 35.61, -0.179, 24, 29.96, -0.199]}, {"m": "Sales Per Traited Store Week", "bps": false, "v": [3.17, 2.69, 0.181, 2.64, 2.24, 0.177, 3.75, 2.82, 0.329, 7.22, 5.68, 0.273]}, {"m": "Units Per Traited Store Week", "bps": false, "v": [0.102, 0.084, 0.222, 0.087, 0.068, 0.271, 0.128, 0.079, 0.619, 0.301, 0.189, 0.589]}, {"m": "Store Return $", "bps": false, "v": [0, 0, null, 0, 0, null, 124.4, 185.08, -0.328, 617.43, 503.98, 0.225]}]}, {"g": "Profitability", "rows": [{"m": "IMU %", "bps": true, "v": [0.48452, 0.38292, 1016, 0.49843, 0.30465, 1938, 0.49247, 0.3793, 1132, 0.48373, 0.41848, 653]}, {"m": "Maintained Margin % of Sales", "bps": true, "v": [0.4639, -1.77139, 22353, 0.48076, -0.62316, 11039, 0.44601, -0.19879, 6448, 0.38866, 0.37011, 186]}, {"m": "Markdown $", "bps": false, "v": [1244.47, 161337.24, -0.992, 3646.17, 205824.33, -0.982, 43800.55, 588227.44, -0.926, 645687.8, 384941.52, 0.677]}, {"m": "Markdown % of Sales", "bps": true, "v": [0.04, 3.49114, -34511, 0.03525, 1.33429, -12991, 0.09155, 0.93134, -8398, 0.18415, 0.08318, 1010]}]}, {"g": "Inventory Efficiency", "rows": [{"m": "Store Retail Turns", "bps": false, "v": [1.313, 0.847, 0.55, 1.138, 0.69, 0.65, 1.74, 0.926, 0.88, 3.573, 2.129, 0.678]}, {"m": "GMROII", "bps": false, "v": [1.131, -2.18, -1.519, 1.012, -0.633, -2.598, 1.433, -0.298, -5.813, 2.109, 1.311, 0.609]}, {"m": "Total Inventory at Retail", "bps": false, "v": [3037284.65, 3228025.32, -0.059, 2996144.46, 3315253.07, -0.096, 2960908.31, 3663322.49, -0.192, 2540219.1, 3977364.27, -0.361]}, {"m": "Store WOS", "bps": false, "v": [47.623, 77.936, -0.389, 39.865, 77.407, -0.485, 25.218, 42.859, -0.412, 12.719, 20.464, -0.378]}, {"m": "Warehouse WOS", "bps": false, "v": [16.038, 1.753, 8.149, 18.256, 1.033, 16.674, 10.851, 4.482, 1.421, 9.596, 6.4, 0.499]}, {"m": "Net Receipts at Retail", "bps": false, "v": [41165.54, 4315.34, 8.539, 222572.06, 185779.9, 0.198, 1027381.02, 1409272.45, -0.271, 4045998.16, 6116730.92, -0.339]}]}, {"g": "Replenishment", "rows": [{"m": "Repl Instock %", "bps": true, "v": [0.99454, 0.96726, 273, 0.99335, 0.96948, 239, 0.95487, 0.97235, -175, 0.73183, 0.93225, -2004]}, {"m": "Valid Item-Store Placements", "bps": false, "v": [9798, 17172, -0.429, 9806, 17177, -0.429, 9808, 17207, -0.43, 30321, 27028, 0.122]}, {"m": "In Full %", "bps": false, "v": [null, null, null, null, null, null, null, null, null, null, null, null]}, {"m": "On Time %", "bps": false, "v": [null, null, null, null, null, null, null, null, null, null, null, null]}]}], "items": [{"d": "Equip 1P Travel Hammock - Solid - Blue Steel/Stone", "id": "680922498", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 630256.11, "ytdly": 0, "ytdu": 25116, "isl": 0, "isy": 0.7529}, {"d": "Equip Hammock Stand - 48\" Packdown - Gray", "id": "596874221", "lw": 6467.81, "lwly": 4108.27, "lwu": 81, "ytd": 527368.51, "ytdly": 530767.04, "ytdu": 6419, "isl": 0.99022, "isy": 0.90219}, {"d": "Equip 1P Travel Hammock - Print - Vibrant Swirls", "id": "680922502", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 485625.22, "ytdly": 0, "ytdu": 16140, "isl": 0, "isy": 0.85254}, {"d": "Equip 2P Travel Hammock - Print - Filtered Blue Ombre", "id": "596874220", "lw": 95, "lwly": 14328.28, "lwu": 13, "ytd": 305609.26, "ytdly": 968488.73, "ytdu": 21371, "isl": 0, "isy": 0}, {"d": "Equip 2P Travel Hammock - Print - Sunset Lines", "id": "680922500", "lw": 1510.61, "lwly": 0, "lwu": 43, "ytd": 220023.2, "ytdly": 0, "ytdu": 6511, "isl": 0.99652, "isy": 0.85613}, {"d": "Equip 1P Travel Hammock - Solid - Blue Steel/Stone", "id": "683611835", "lw": 13917.77, "lwly": 0, "lwu": 551, "ytd": 208150.41, "ytdly": 0, "ytdu": 10674, "isl": 0.99423, "isy": 0.85406}, {"d": "Equip 2P Travel Hammock - Solid - Turf/Cucumber", "id": "680922511", "lw": 0, "lwly": 0, "lwu": 0, "ytd": 192966.97, "ytdly": 0, "ytdu": 6436, "isl": 0, "isy": 0.73637}, {"d": "Equip 2P Travel Hammock - Print - Groovy Moons", "id": "665312257", "lw": 0, "lwly": 7462.36, "lwu": 0, "ytd": 189591.56, "ytdly": 702489.33, "ytdu": 12589, "isl": 0, "isy": 0}, {"d": "Equip 1P Travel Hammock - Solid - Rust/Sage", "id": "596880172", "lw": 11, "lwly": 17198.56, "lwu": 1, "ytd": 161056.59, "ytdly": 1776956.96, "ytdu": 11539, "isl": 0, "isy": 0}, {"d": "Equip Hammock Straps - Black", "id": "658499027", "lw": 414.22, "lwly": 389.48, "lwu": 28, "ytd": 138923.81, "ytdly": 147830.57, "ytdu": 13938, "isl": 0.99075, "isy": 0.84992}, {"d": "Equip 1P Travel Hammock - Print - Vibrant Swirls", "id": "683611834", "lw": 5874.16, "lwly": 0, "lwu": 194, "ytd": 113518.21, "ytdly": 0, "ytdu": 4555, "isl": 0.9966, "isy": 0.88246}, {"d": "Equip 2P Illuminated Travel Hammock - Light Blue/Dark Blue", "id": "585953644", "lw": 7, "lwly": 1929.77, "lwu": 1, "ytd": 112794.54, "ytdly": 334828.5, "ytdu": 5707, "isl": 0, "isy": 0}, {"d": "Equip 2P Travel Hammock - Solid - Turf/Cucumber", "id": "683611762", "lw": 2825.17, "lwly": 0, "lwu": 93, "ytd": 62789.61, "ytdly": 0, "ytdu": 2526, "isl": 0.99611, "isy": 0.85442}, {"d": "Equip Hammock Bug Net - Gray - Curved Zipper", "id": "577567013", "lw": 0, "lwly": 791.66, "lwu": -1, "ytd": 17867.55, "ytdly": 133464.49, "ytdu": 2220, "isl": 0, "isy": 0}]}, "Chairs": {"groups": [{"g": "Sales", "rows": [{"m": "POS Sales", "bps": false, "v": [53572.9, 87, 614.78, 200676.77, 87, 2305.63, 1257361.15, 1252.5, 1002.881, 6643646.36, 4072.7, 1630.263]}, {"m": "POS Units", "bps": false, "v": [1026, 5, 204.2, 3833, 5, 765.6, 24875, 26, 955.731, 132428, 179, 738.821]}, {"m": "Comp POS Sales", "bps": false, "v": [18292.18, 35, 521.634, 65079.5, 35, 1858.414, 425355.72, 1023.5, 414.589, 3783919.68, 3305.56, 1143.714]}, {"m": "AUR", "bps": false, "v": [52.22, 17.4, 2.001, 52.36, 17.4, 2.009, 50.55, 48.17, 0.049, 50.17, 22.75, 1.205]}, {"m": "Sales Per Traited Store Week", "bps": false, "v": [8.41, null, null, 7.88, null, null, 15.18, null, null, 25.57, null, null]}, {"m": "Units Per Traited Store Week", "bps": false, "v": [0.161, null, null, 0.15, null, null, 0.3, null, null, 0.51, null, null]}, {"m": "Store Return $", "bps": false, "v": [0, 0, null, 0, 0, null, 399.76, 0, null, 399.76, 0, null]}]}, {"g": "Profitability", "rows": [{"m": "IMU %", "bps": true, "v": [0.60552, null, null, 0.60243, null, null, 0.58512, null, null, 0.5169, null, null]}, {"m": "Maintained Margin % of Sales", "bps": true, "v": [0.59127, null, null, 0.59066, null, null, 0.6499, null, null, 0.50363, null, null]}, {"m": "Markdown $", "bps": false, "v": [1934.96, 9.94, 193.664, 5940.75, -6.56, -906.602, -196318.31, -6.56, 29925.572, 182455.28, 804.12, 225.901]}, {"m": "Markdown % of Sales", "bps": true, "v": [0.03612, 0.11425, -781, 0.0296, -0.0754, 1050, -0.15614, -0.00524, -1509, 0.02746, 0.19744, -1700]}]}, {"g": "Inventory Efficiency", "rows": [{"m": "Store Retail Turns", "bps": false, "v": [1.323, 2.309, -0.427, 1.23, 0.61, 1.016, 2.259, 2.64, -0.144, 3.14, 1.216, 1.583]}, {"m": "GMROII", "bps": false, "v": [1.939, null, null, 1.801, null, null, 3.575, null, null, 3.532, null, null]}, {"m": "Total Inventory at Retail", "bps": false, "v": [9220578.94, 1959.17, 4705.37, 9293854.37, 1853.2, 5014.044, 9600190.46, 1897.89, 5057.345, 6949347.21, 4166.15, 1667.05]}, {"m": "Store WOS", "bps": false, "v": [36.856, 216, -0.829, 27.261, 123.429, -0.779, 17.004, 28.385, -0.401, 15.823, 43.272, -0.634]}, {"m": "Warehouse WOS", "bps": false, "v": [78.27, null, null, 67.517, null, null, 39.687, null, null, 13.37, null, null]}, {"m": "Net Receipts at Retail", "bps": false, "v": [39079.96, 0, null, 175728.36, 0, null, 935340.92, 0, null, 9021470.76, 0, null]}]}, {"g": "Replenishment", "rows": [{"m": "Repl Instock %", "bps": true, "v": [0.98702, null, null, 0.98617, null, null, 0.97407, null, null, 0.94939, null, null]}, {"m": "Valid Item-Store Placements", "bps": false, "v": [6352, 0, null, 6354, 0, null, 6370, 0, null, 6404, 0, null]}, {"m": "In Full %", "bps": false, "v": [null, null, null, 1, null, null, 0.83784, null, null, 0.40598, null, null]}, {"m": "On Time %", "bps": false, "v": [null, null, null, 0, null, null, 0, null, null, 0, null, null]}]}], "items": [{"d": "Equip Comfort Click Chair - Solid Poly - Teal & Slate", "id": "679397379", "lw": 36716.35, "lwly": 0, "lwu": 740, "ytd": 4223770.07, "ytdly": 0, "ytdu": 94735, "isl": 0.98456, "isy": 0.95117}, {"d": "Equip Comfort Click XL Hard Arm Chair - Solid Poly - Black & Gold", "id": "679397753", "lw": 16716.59, "lwly": 0, "lwu": 283, "ytd": 2137737.91, "ytdly": 0, "ytdu": 37575, "isl": 0.99033, "isy": 0.95}, {"d": "Equip Linebacker Chair - NFL - Dallas Cowboys", "id": "685243801", "lw": 119.96, "lwly": 0, "lwu": 2, "ytd": 5001.4, "ytdly": 0, "ytdu": 105, "isl": 1, "isy": 0.64557}]}, "weeks": [{"w": 1, "end": "Feb 6", "ty": 60745.54, "ly": 48759.91, "st": 1462278.25, "dc": 16451938.12, "is": 0.10039, "isly": 0.80625}, {"w": 2, "end": "Feb 13", "ty": 77899.71, "ly": 49243.6, "st": 1376836.98, "dc": 16428056.6, "is": 0.09979, "isly": 0.8053}, {"w": 3, "end": "Feb 20", "ty": 79274.34, "ly": 39417.76, "st": 1289105.87, "dc": 16426567.38, "is": 0.09092, "isly": 0.75578}, {"w": 4, "end": "Feb 27", "ty": 104519.29, "ly": 74544.7, "st": 1153414.33, "dc": 16412270.46, "is": 0.09056, "isly": 0.75458}, {"w": 5, "end": "Mar 6", "ty": 125687.69, "ly": 86206.54, "st": 1560827.83, "dc": 16133702.41, "is": 0.04192, "isly": 0.61038}, {"w": 6, "end": "Mar 13", "ty": 164968.99, "ly": 126224.37, "st": 2684189.51, "dc": 17927951.43, "is": 0.03956, "isly": 0.95488}, {"w": 7, "end": "Mar 20", "ty": 240294.26, "ly": 114427.79, "st": 4059974.59, "dc": 16714679.28, "is": 0.93604, "isly": 0.97192}, {"w": 8, "end": "Mar 27", "ty": 302593.78, "ly": 111845.6, "st": 4898356.74, "dc": 15957558.78, "is": 0.96526, "isly": 0.96958}, {"w": 9, "end": "Apr 3", "ty": 266543.98, "ly": 92133.34, "st": 4065727.87, "dc": 15561767.68, "is": 0.50778, "isly": 0.96717}, {"w": 10, "end": "Apr 10", "ty": 254915.47, "ly": 96047.74, "st": 4164537.65, "dc": 14838387.94, "is": 0.9543, "isly": 0.96465}, {"w": 11, "end": "Apr 17", "ty": 279945.78, "ly": 132801.32, "st": 4456908.9, "dc": 14760565.15, "is": 0.969, "isly": 0.96827}, {"w": 12, "end": "Apr 24", "ty": 281891.34, "ly": 133405.14, "st": 4783514.82, "dc": 14911594.46, "is": 0.97625, "isly": 0.96883}, {"w": 13, "end": "May 1", "ty": 257294.18, "ly": 118994.08, "st": 4991305.92, "dc": 14740999.46, "is": 0.9772, "isly": 0.97432}, {"w": 14, "end": "May 8", "ty": 259225.33, "ly": 128912.16, "st": 5117678.63, "dc": 14396469.78, "is": 0.97916, "isly": 0.97638}, {"w": 15, "end": "May 15", "ty": 308255.35, "ly": 162587.71, "st": 5125916.81, "dc": 14138068.31, "is": 0.97964, "isly": 0.9722}, {"w": 16, "end": "May 22", "ty": 327768.7, "ly": 157694.83, "st": 5045624.25, "dc": 13988716.11, "is": 0.97135, "isly": 0.96935}, {"w": 17, "end": "May 29", "ty": 317764.42, "ly": 179257.27, "st": 4942766.16, "dc": 13825800.62, "is": 0.96233, "isly": 0.96668}, {"w": 18, "end": "Jun 5", "ty": 329098.85, "ly": 174134.56, "st": 4878411.61, "dc": 13544269.2, "is": 0.95379, "isly": 0.96726}, {"w": 19, "end": "Jun 12", "ty": 322515.75, "ly": 181972.99, "st": 4783456.54, "dc": 13327654.58, "is": 0.94337, "isly": 0.96656}, {"w": 20, "end": "Jun 19", "ty": 359210.86, "ly": 203035.33, "st": 4675984.83, "dc": 13237366.13, "is": 0.94054, "isly": 0.96201}, {"w": 21, "end": "Jun 26", "ty": 340340.23, "ly": 167957.66, "st": 4514896.51, "dc": 12996993.06, "is": 0.89542, "isly": 0.92326}, {"w": 22, "end": "Jul 3", "ty": 600179.18, "ly": 231402.02, "st": 4198375.05, "dc": 12581931.93, "is": 0.87768, "isly": 0.94674}, {"w": 23, "end": "Jul 10", "ty": 498450.3, "ly": 153172.82, "st": 3554774.48, "dc": 12478457.46, "is": 0.87474, "isly": 0.95305}, {"w": 24, "end": "Jul 17", "ty": 323899.48, "ly": 151221.17, "st": 3447726, "dc": 12135562.98, "is": 0.8595, "isly": 0.95638}, {"w": 25, "end": "Jul 24", "ty": 288758.54, "ly": 145453.75, "st": 3423504.9, "dc": 11969124.15, "is": 0.84484, "isly": 0.96483}, {"w": 26, "end": "Jul 31", "ty": 269652.6, "ly": 126783.45, "st": 3416582.24, "dc": 11761462.3, "is": 0.8302, "isly": 0.9721}, {"w": 27, "end": "Aug 7", "ty": 239968.29, "ly": 126149.4, "st": 3383841.45, "dc": 11643052.95, "is": 0.81613, "isly": 0.97394}, {"w": 28, "end": "Aug 14", "ty": 244128.47, "ly": 110140.17, "st": 3324912.96, "dc": 11554550.34, "is": 0.80496, "isly": 0.97874}, {"w": 29, "end": "Aug 21", "ty": 205624.6, "ly": 91636.85, "st": 3228953.66, "dc": 11213234.73, "is": 0.78862, "isly": 0.98326}, {"w": 30, "end": "Aug 28", "ty": 198969.82, "ly": 108320.86, "st": 3504635.86, "dc": 11228037.54, "is": 0.78035, "isly": 0.98177}, {"w": 31, "end": "Sep 4", "ty": 233779.1, "ly": 103443.14, "st": 3155205.33, "dc": 10997913.36, "is": 0.75965, "isly": 0.97931}, {"w": 32, "end": "Sep 11", "ty": 250018.19, "ly": 71711.1, "st": 3125696.99, "dc": 10713785.27, "is": 0.79234, "isly": 0.98184}, {"w": 33, "end": "Sep 18", "ty": 218514.38, "ly": 73534.69, "st": 3160125.42, "dc": 10439009.48, "is": 0.85585, "isly": 0.97945}, {"w": 34, "end": "Sep 25", "ty": 198336.12, "ly": 65805.6, "st": 3266753.22, "dc": 10332308.64, "is": 0.92073, "isly": 0.97889}, {"w": 35, "end": "Oct 2", "ty": 182594.49, "ly": 72685.65, "st": 3387118.66, "dc": 10153159.3, "is": 0.93762, "isly": 0.97549}, {"w": 36, "end": "Oct 9", "ty": 166645.01, "ly": 62802.39, "st": 3460326.84, "dc": 10005354.84, "is": 0.96169, "isly": 0.97374}, {"w": 37, "end": "Oct 16", "ty": 156482.54, "ly": 58947.27, "st": 3443319.71, "dc": 9921995.04, "is": 0.96666, "isly": 0.973}, {"w": 38, "end": "Oct 23", "ty": 144133.43, "ly": 45117.14, "st": 3387770.84, "dc": 9815036.7, "is": 0.96942, "isly": 0.97059}, {"w": 39, "end": "Oct 30", "ty": 137864.26, "ly": 31458.01, "st": 3336011.94, "dc": 9752160.71, "is": 0.97446, "isly": 0.97016}, {"w": 40, "end": "Nov 6", "ty": 123285.65, "ly": 33097.44, "st": 3312922.93, "dc": 9842864.63, "is": 0.97919, "isly": 0.97065}, {"w": 41, "end": "Nov 13", "ty": 103827.21, "ly": 35055.95, "st": 3278158.03, "dc": 10174694.52, "is": 0.98377, "isly": 0.97063}, {"w": 42, "end": "Nov 20", "ty": 80050.85, "ly": 37159.65, "st": 3284034.32, "dc": 10058619.93, "is": 0.9889, "isly": 0.97137}, {"w": 43, "end": "Nov 27", "ty": 79286.32, "ly": 39650.22, "st": 3279286.57, "dc": 9997076.16, "is": 0.9903, "isly": 0.97023}, {"w": 44, "end": "Dec 4", "ty": 60225.43, "ly": 31233.8, "st": 3321910.7, "dc": 9907850.05, "is": 0.99131, "isly": 0.96905}, {"w": 45, "end": "Dec 11", "ty": 84684.64, "ly": 46300.38, "st": 3337212.52, "dc": 9846306.57, "is": 0.99158, "isly": 0.96726}, {"w": 46, "end": "Dec 18", "ty": null, "ly": 83861.76, "st": null, "dc": null, "is": null, "isly": 0.9643}, {"w": 47, "end": "Dec 25", "ty": null, "ly": 174200.34, "st": null, "dc": null, "is": null, "isly": 0.18178}, {"w": 48, "end": "Jan 1", "ty": null, "ly": 46075.93, "st": null, "dc": null, "is": null, "isly": 0.17677}, {"w": 49, "end": "Jan 8", "ty": null, "ly": 28843.67, "st": null, "dc": null, "is": null, "isly": 0.14972}, {"w": 50, "end": "Jan 15", "ty": null, "ly": 28630.55, "st": null, "dc": null, "is": null, "isly": 0.07999}, {"w": 51, "end": "Jan 22", "ty": null, "ly": 25179.92, "st": null, "dc": null, "is": null, "isly": 0.07904}, {"w": 52, "end": "Jan 29", "ty": null, "ly": 33304.69, "st": null, "dc": null, "is": null, "isly": 0.10095}], "mix": [["Camping Chairs", 0.7012505789717461], ["Mosquito Nets", 0.10375173691523853], ["Hammock Accessories", 0.0699397869383974], ["Hammocks", 0.05650764242704956], ["Hammock Stands", 0.036591014358499305]], "mp": {"u": [55, 2302], "s": [3137.419999999999, 116359.60000000043]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f$=n=>n==null?"—":n<0?"−"+f$(-n):(Math.abs(n)>=1e6?"$"+(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?"$"+(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":"$"+n.toFixed(2));
+const fN=n=>n==null?"—":Math.round(n).toLocaleString("en-US");
+const fP=n=>n==null?"—":(n*100).toFixed(1)+"%";
+const fD=(n,d=1)=>n==null?"—":n.toFixed(d);
+const chg=(v,ly)=>{ if(v==null)return '<span class="muted">n/m</span>';
+  if(ly!=null&&ly<=0)return '<span class="muted">n/m</span>';
+  const c=v>=0?"up":"down"; const s=Math.abs(v)>=10?(v>0?"+":"−")+Math.round(Math.abs(v)+1)+"×":(v>0?"+":"−")+Math.abs(v*100).toFixed(0)+"%";
+  return `<span class="${c}">${s}</span>`;};
+const chgB=v=>v==null?'<span class="muted">n/m</span>':`<span class="${v>=0?"up":"down"}">${v>=0?"+":"−"}${(Math.abs(v)/100).toFixed(1)} pts</span>`;
+const tile=(l,n,c)=>`<div class="card kpi"><div class="label">${l}</div><div class="num">${n}</div><div class="cap">${c}</div></div>`;
+const fmtMetric=(m,v)=>{
+  if(v==null)return"—";
+  if(/%/.test(m))return fP(v);
+  if(/Sales|\$|Receipts|Inventory at|Return/.test(m)&&!/Per Traited/.test(m))return f$(v);
+  if(/Per Traited|AUR/.test(m))return /Units/.test(m)?fD(v,3):"$"+v.toFixed(2);
+  if(/Units|Placements/.test(m))return fN(v);
+  return fD(v,2);
+};
+const find=(cat,m)=>D[cat].groups.flatMap(g=>g.rows).find(r=>r.m===m);
+
+/* hero */
+const ov=m=>find("Overall",m).v;
+$("heroKpis").innerHTML=[
+  tile("POS sales, last week",f$(ov("POS Sales")[0]),`${chg(ov("POS Sales")[2])} vs LY (${f$(ov("POS Sales")[1])})`),
+  tile("POS sales, year to date",f$(ov("POS Sales")[9]),`${chg(ov("POS Sales")[11])} vs LY (${f$(ov("POS Sales")[10])})`),
+  tile("Repl in-stock, last week",fP(ov("Repl Instock %")[0]),`${chgB(ov("Repl Instock %")[2])} vs LY. YTD ${fP(ov("Repl Instock %")[9])}`),
+  tile("Store weeks of supply",fD(ov("Store WOS")[0]),`weeks, down from ${fD(ov("Store WOS")[1])} last year`)
+].join("");
+
+/* scorecard */
+const cats=["Overall","Hammocks","Chairs"], pers=["LW","L4W","L13W","YTD"], perLab=["Last week","Last 4 weeks","Last 13 weeks","Year to date"];
+let cat=0, per=0, icat=0;
+const tabs=(el,arr,cur,key)=>{ $(el).innerHTML=arr.map((a,i)=>`<button class="tab" data-${key}="${i}" aria-pressed="${i===cur}">${a}</button>`).join(""); };
+function renderScore(){
+  tabs("catTabs",cats,cat,"c"); tabs("perTabs",pers,per,"p");
+  const C=cats[cat], o=per*3, g=m=>find(C,m)?.v||[];
+  const k=[["POS Sales","POS sales"],["POS Units","POS units"],["AUR","Avg unit retail"],["Maintained Margin % of Sales","Maintained margin"]];
+  $("scoreKpis").innerHTML=k.map(([m,l])=>{const v=g(m);const bp=/%/.test(m);
+    return tile(`${l} · ${pers[per]}`,fmtMetric(m,v[o]),`${bp?chgB(v[o+2]):chg(v[o+2],v[o+1])} vs LY (${fmtMetric(m,v[o+1])})`);}).join("");
+  let h=`<thead><tr><th>Metric</th>${pers.map((p,i)=>`<th class="${i===per?"sel":""}">${p} TY</th><th class="${i===per?"sel":""}">${p} vs LY</th>`).join("")}</tr></thead><tbody>`;
+  D[C].groups.forEach(gr=>{ h+=`<tr class="grp"><td colspan="9">${esc(gr.g)}</td></tr>`;
+    gr.rows.forEach(r=>{ h+=`<tr><td>${esc(r.m)}</td>${pers.map((p,i)=>{const s=i===per?"sel":"";const ty=r.v[i*3],ly=r.v[i*3+1],vs=r.v[i*3+2];
+      return `<td class="${s}">${fmtMetric(r.m,ty)}</td><td class="${s}">${r.bps?chgB(vs):chg(vs,ly)}</td>`;}).join("")}</tr>`;});});
+  $("scoreTable").innerHTML=h+"</tbody>";
+}
+$("catTabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=+b.dataset.c;renderScore();}});
+$("perTabs").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){per=+b.dataset.p;renderScore();}});
+renderScore();
+
+/* season */
+const W=D.weeks, ty=W.filter(w=>w.ty!=null), best=ty.reduce((a,b)=>b.ty>a.ty?b:a), l13=ov("POS Sales");
+$("seasonKpis").innerHTML=[
+  tile("Best week",f$(best.ty),`Week ${best.w}, ending ${best.end}`),
+  tile("Last 13 weeks",f$(l13[6]),`${chg(l13[8])} vs LY`),
+  tile("Next week's comp",f$(W[45].ly),`Week 46 last year, ending ${W[45].end}`),
+  tile("Holiday comp",f$(W[46].ly),`Week 47 last year, the year's biggest LY week left`)
+].join("");
+function drawWeeks(){
+  const svg=$("wkChart"),Wd=640,H=260,pl=8,pr=8,pt=18,pb=28,max=Math.max(...W.map(w=>Math.max(w.ty||0,w.ly||0)));
+  const bw=(Wd-pl-pr)/W.length,g=bw*0.2,y=v=>pt+(H-pt-pb)*(1-v/max);
+  let s="";[0.25,0.5,0.75,1].forEach(f=>{const yy=pt+(H-pt-pb)*(1-f);s+=`<line x1="${pl}" x2="${Wd-pr}" y1="${yy}" y2="${yy}" stroke="#E0DFDF"/><text x="${pl}" y="${yy-3}">${f$(max*f)}</text>`;});
+  W.forEach((w,i)=>{const x=pl+i*bw+g/2,v=w.ty!=null?w.ty:w.ly,fill=w.ty==null?"#E0DFDF":(w.w===22||w.w===23?"#E0A100":"#FFC222");
+    s+=`<rect class="bar" data-i="${i}" x="${x}" y="${y(v)}" width="${bw-g}" height="${H-pb-y(v)}" rx="1.5" fill="${fill}" stroke="#202020" stroke-width="0.8" style="cursor:pointer"/>`;
+    if(w.w%4===1)s+=`<text x="${x+(bw-g)/2}" y="${H-10}" text-anchor="middle">${w.w}</text>`;});
+  s+=`<polyline fill="none" stroke="#202020" stroke-width="1.5" stroke-dasharray="4 3" points="${W.map((w,i)=>`${pl+i*bw+bw/2},${y(w.ly)}`).join(" ")}"/>`;
+  s+=`<text x="${pl+21*bw+bw/2}" y="${y(best.ty)-6}" text-anchor="middle">${f$(best.ty)}</text>`;
+  s+=`<line x1="${pl}" x2="${Wd-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#202020" stroke-width="1.5"/>`;
+  svg.innerHTML=s;
+}
+drawWeeks();
+$("wkChart").addEventListener("click",e=>{const b=e.target.closest(".bar");if(!b)return;const w=W[+b.dataset.i];
+  $("wkDetail").innerHTML=w.ty==null?`Week ${w.w}, ending ${esc(w.end)}: last year ${f$(w.ly)}. Not reported yet.`:
+  `Week ${w.w}, ending ${esc(w.end)}: ${f$(w.ty)} vs ${f$(w.ly)} LY (${chg(w.ty/w.ly-1)}) · in-stock ${fP(w.is)} · store inventory ${f$(w.st)}`;});
+
+/* inventory */
+const inv=m=>find("Overall",m).v, hm=find("Hammocks","Repl Instock %").v;
+$("invKpis").innerHTML=[
+  tile("Store WOS",fD(inv("Store WOS")[0]),`weeks last week. ${fD(inv("Store WOS")[1])} last year`),
+  tile("Warehouse WOS",fD(inv("Warehouse WOS")[0]),`weeks last week. ${fD(inv("Warehouse WOS")[1])} last year`),
+  tile("Inventory at retail",f$(inv("Total Inventory at Retail")[0]),`${chg(inv("Total Inventory at Retail")[2])} vs LY`),
+  tile("Hammocks in-stock, YTD",fP(hm[9]),`${chgB(hm[11])} vs LY`)
+].join("");
+function drawIS(){
+  const svg=$("isChart"),Wd=640,H=220,pl=30,pr=8,pt=12,pb=26,n=W.length,x=i=>pl+(Wd-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v);
+  let s="";[0,0.25,0.5,0.75,1].forEach(f=>{s+=`<line x1="${pl}" x2="${Wd-pr}" y1="${y(f)}" y2="${y(f)}" stroke="${f?"#C9D3B5":"#202020"}" stroke-width="${f?1:1.5}"/><text x="${pl-4}" y="${y(f)+3}" text-anchor="end">${f*100}%</text>`;});
+  s+=`<polyline fill="none" stroke="#202020" stroke-width="1.5" stroke-dasharray="4 3" points="${W.filter(w=>w.isly!=null).map(w=>`${x(w.w-1)},${y(w.isly)}`).join(" ")}"/>`;
+  s+=`<polyline fill="none" stroke="#3F6B2E" stroke-width="2.5" points="${W.filter(w=>w.is!=null).map(w=>`${x(w.w-1)},${y(w.is)}`).join(" ")}"/>`;
+  W.forEach((w,i)=>{if(w.w%4===1)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${w.w}</text>`;});
+  svg.innerHTML=s;
+}
+drawIS();
+const icon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#202020" stroke-width="2" stroke-linecap="round"><path d="${p}"/></svg>`;
+$("invNotes").innerHTML=[
+  ["bg-goldsoft","M4 18h16M7 14l3-3 3 3 4-6","Weeks 1 to 6","In-stock ran 4% to 10% while last year ran 61% to 95%."],
+  ["bg-sage","M4 8l6 6 4-4 6 6","Weeks 7 to 31","Above 94% from week 7, with a one-week dip to 51% in week 9. Then slid to 76% by week 31 in early September."],
+  ["bg-cream","M4 16l6-6 4 4 6-8","Weeks 32 to 45","Steady climb. 99% for the last four weeks, ahead of last year's 97%."],
+  ["bg-stone","M5 12h14M12 5v14","Inventory position","Store WOS is 41.6 against 78.0 last year. DC WOS is 27.3 against 1.8."]
+].map(([c,p,l,t])=>`<div class="card row"><div class="tile ${c}">${icon(p)}</div><div><div class="label">${l}</div><div>${t}</div></div></div>`).join("");
+
+/* items */
+function renderItems(){
+  tabs("itemTabs",cats,icat,"i");
+  const it=D[cats[icat]].items;
+  let h=`<thead><tr><th>Item</th><th>LW sales</th><th>LW units</th><th>YTD sales</th><th>YTD vs LY</th><th>YTD units</th><th>In-stock LW</th><th>In-stock YTD</th></tr></thead><tbody>`;
+  it.forEach(r=>{h+=`<tr class="${r.isl===0?"flag":""}"><td class="desc">${esc(r.d.replace(/^Equip /,""))}<span class="sm">Item ${esc(r.id)}</span></td><td>${f$(r.lw)}</td><td>${fN(r.lwu)}</td><td>${f$(r.ytd)}</td><td>${r.ytdly?chg(r.ytd/r.ytdly-1):'<span class="muted">New</span>'}</td><td>${fN(r.ytdu)}</td><td>${fP(r.isl)}</td><td>${fP(r.isy)}</td></tr>`;});
+  $("itemTable").innerHTML=h+"</tbody>";
+}
+$("itemTabs").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){icat=+b.dataset.i;renderItems();}});
+renderItems();
+
+/* marketplace */
+const mp=D.mp;
+$("mpKpis").innerHTML=[
+  ["Sales, last week",f$(mp.s[0]),"Marketplace orders"],["Units, last week",fN(mp.u[0]),"units shipped"],
+  ["Sales, year to date",f$(mp.s[1]),"Marketplace orders"],["Units, year to date",fN(mp.u[1]),"units shipped"]
+].map(([l,n,c])=>`<div class="card kpi ink" style="border:1.5px solid var(--gray)"><div class="label" style="color:var(--gold)">${l}</div><div class="num">${n}</div><div class="cap muted">${c}</div></div>`).join("");
+const mx=Math.max(...D.mix.map(m=>m[1]));
+$("mixBars").innerHTML=D.mix.map(([n,v])=>`<div class="bar-row"><div>${esc(n)}</div><div class="bar-track"><div class="bar-fill" style="width:${v/mx*100}%"></div></div><div style="text-align:right;font-weight:700">${(v*100).toFixed(0)}%</div></div>`).join("");
+}
+</script>
+</body>
+</html>
