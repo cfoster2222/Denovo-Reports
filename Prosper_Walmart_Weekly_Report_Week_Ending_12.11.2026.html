@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prosper Walmart Weekly Report · Week 45</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A3A; --navy-2:#2A3B4E; --teal:#1F8A84; --teal-deep:#12605C;
+  --mint:#A8DCD4; --mint-soft:#D5EEEA; --mist:#EEF6F4; --sand:#F7F2E8;
+  --slate:#E8ECF0; --slate-2:#D3D9DF; --forest:#2E6B3A; --rust:#B4471F;
+  --ink:#1A1F24; --white:#FFFFFF; --gray:#56606A; --gray-light:#A9B3BC;
+  --line:1.5px solid var(--ink); --radius:18px; --radius-pill:999px;
+  --font:'Inter Tight', Arial, sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left))}
+section{border-bottom:var(--line)}
+.label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.sec-label{display:flex;align-items:center;gap:10px}
+.sec-label::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--teal);flex:0 0 auto}
+.bg-navy .sec-label::before{background:var(--mint)}
+.title{font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+.cover-title{font-size:clamp(40px,8vw,72px)}
+.h1{font-size:clamp(30px,6vw,48px)}
+.sub{font-size:clamp(17px,2.2vw,20px);margin:12px 0 0;max-width:65ch}
+.muted{color:var(--gray)}
+.pill{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:var(--line);border-radius:var(--radius-pill);padding:4px 12px;white-space:nowrap;background:var(--white)}
+.card{background:var(--white);border:var(--line);border-radius:var(--radius);padding:16px}
+.card.ink{background:var(--navy-2);color:var(--white);border-color:var(--gray)}
+.card.ink .muted{color:var(--gray-light)}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{border-top:6px solid var(--teal)}
+.kpi .num{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.05;margin-top:8px;font-weight:500}
+.kpi .cap{font-size:14px;margin-top:6px}
+.up{color:var(--forest);font-weight:700}.down{color:var(--rust);font-weight:700}
+.card.ink .up,.bg-navy .up{color:#9EE0B4}.card.ink .down,.bg-navy .down{color:#FFA98A}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(20px,env(safe-area-inset-left));border-bottom:var(--line);background:var(--navy);color:var(--white)}
+header.top .brand{display:flex;align-items:center;gap:12px}
+.wordmark{font-weight:600;font-size:26px;letter-spacing:-.02em;line-height:1;color:var(--white);display:flex;align-items:center;gap:10px}
+.wordmark::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--mint);border:1.5px solid var(--white)}
+.tag{display:none;color:var(--mint)}
+.bg-mint{background:var(--mint)}.bg-mist{background:var(--mist)}.bg-sand{background:var(--sand)}.bg-slate{background:var(--slate)}.bg-white{background:var(--white)}
+.bg-navy{background:var(--navy);color:var(--white)}.bg-mintsoft{background:var(--mint-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs+.tabs{margin-top:8px}
+.tab{font-family:var(--font);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 18px;border:var(--line);border-radius:var(--radius-pill);background:var(--white);color:var(--ink);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--navy);color:var(--mint);border-color:var(--navy)}
+.tab:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);font-size:9px;font-weight:600;fill:var(--ink);text-transform:uppercase}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:var(--line);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{font-weight:700;font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:10px 12px;border-bottom:var(--line);background:var(--mint-soft);white-space:nowrap}
+td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--slate-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even) td{background:#F8FBFA}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+td:first-child{background:var(--white);font-weight:600}
+th.sel{background:var(--mint)}
+td.sel,tbody tr:nth-child(even) td.sel{background:#E9F6F3}
+tr.grp td,tbody tr.grp td{background:var(--slate);font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+tr.flag td,tbody tr.flag td,tbody tr.flag td.sel,tr.flag td:first-child{background:#FDECE4}
+td.desc{white-space:normal;min-width:240px;max-width:340px}
+td .sm{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.tile{flex:0 0 44px;width:44px;height:32px;display:grid;place-items:center;border:var(--line);border-radius:8px}
+.tile svg{width:18px;height:18px}
+.note{font-size:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border:1.2px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:0;border:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar-track{height:22px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);border-right:1.5px solid var(--ink);border-radius:6px}
+.bg-navy .bar-fill,.card.ink .bar-fill{background:var(--mint)}
+.source{display:inline-block;margin-top:14px;font-size:12px;color:var(--gray)}
+footer{padding:20px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;background:var(--navy);color:var(--white)}
+footer .muted{color:var(--gray-light)}
+@media (min-width:640px){
+  .wrap{padding-top:48px;padding-bottom:56px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .tag{display:block}
+}
+@media (min-width:1024px){
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="wordmark">Prosper</span>
+  </div>
+  <div class="label tag">Prosper Walmart weekly</div>
+</header>
+
+<section class="bg-mint">
+  <div class="wrap">
+    <span class="pill">Walmart × Prosper</span>
+    <h1 class="title cover-title" style="margin-top:16px" id="coverTitle"></h1>
+    <p class="sub" id="coverSub"></p>
+    <div class="kpis" style="margin-top:28px" id="heroKpis"></div>
+    <span class="source">Source: Prosper Cortex</span>
+  </div>
+</section>
+<section class="bg-mist">
+  <div class="wrap">
+    <div class="label sec-label">01 · Scorecard</div>
+    <h2 class="title h1" style="margin-top:10px" id="scoreTitle"></h2>
+    <p class="sub">Pick a period. Every figure is TY vs LY for all of Prosper at Walmart.</p>
+    <div class="tabs" role="group" aria-label="Period" id="scoreTabs"></div>
+    <div class="kpis" id="scoreKpis" style="margin-top:16px"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="scoreTable"></table></div>
+    <p class="note muted" style="margin-top:10px">Percent metrics compare in points. "×" means the change was over 1,000%. "n/m" means LY was zero or below. LY markdowns and maintained margin were unusually heavy in the same weeks last year, so their LW swings look extreme.</p>
+  </div>
+</section>
+<section class="bg-sand">
+  <div class="wrap">
+    <div class="label sec-label">02 · Weekly trend</div>
+    <h2 class="title h1" style="margin-top:10px" id="trendTitle"></h2>
+    <p class="sub">POS sales by Walmart week. Tap a bar to see the week.</p>
+    <div class="card" style="margin-top:16px">
+      <div class="label">POS sales by week · TY vs LY</div>
+      <svg class="chart" id="trendChart" viewBox="0 0 640 260" role="img" aria-label="Weekly POS sales, this year against last year"></svg>
+      <div class="legend"><span><i style="background:var(--teal)"></i>This year</span><span><i class="ln"></i>Last year</span></div>
+      <p class="note muted" id="trendDetail" style="margin:6px 0 0">Tap a bar for detail.</p>
+    </div>
+  </div>
+</section>
+<section class="bg-white">
+  <div class="wrap">
+    <div class="label sec-label">03 · Items</div>
+    <h2 class="title h1" style="margin-top:10px" id="itemTitle"></h2>
+    <p class="sub">Items with sales or stock, sorted by TY sales. Pick a period.</p>
+    <div class="tabs" role="group" aria-label="Period" id="itemTabs"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="itemTable"></table></div>
+    <p class="note muted" style="margin-top:10px">Several items moved to new Walmart item numbers this year, so their LY sales sit on the old number and the new number shows "n/m". Shaded rows have stores on hand but sold nothing last week.</p>
+  </div>
+</section>
+<section class="bg-slate">
+  <div class="wrap">
+    <div class="label sec-label">04 · Notes</div>
+    <h2 class="title h1" style="margin-top:10px">What to watch</h2>
+    <div class="grid" style="margin-top:16px" id="notes"></div>
+  </div>
+</section>
+<section class="bg-navy">
+  <div class="wrap">
+    <div class="label sec-label" style="color:var(--mint)">05 · Inventory</div>
+    <h2 class="title h1" style="margin-top:10px" id="invTitle"></h2>
+    <p class="sub" style="color:var(--slate-2)" id="invSub"></p>
+    <div class="kpis" id="invKpis" style="margin-top:16px"></div>
+    <div class="card ink" style="margin-top:16px">
+      <div class="label" style="color:var(--mint)">Share of store units on hand by item</div>
+      <div class="bars" id="mixBars"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Prosper · Prosper Walmart weekly · Week 45 · Dec 2026</div>
+  <div class="muted">Confidential &amp; Proprietary</div>
+</footer>
+
+<script>
+{
+const D={"wk": 45, "end": "Dec 11, 2026", "range": "202645 \u00b7 Dec 5 \u2013 Dec 11", "kpi": [{"g": "Sales", "rows": [{"m": "POS Sales", "lw": {"ty": 70027.63, "ly": 74353.64, "vs": -0.058}, "l4w": {"ty": 251520.56, "ly": 259026.17, "vs": -0.029}, "l13w": {"ty": 1506036.67, "ly": 1568736.26, "vs": -0.04}, "ytd": {"ty": 9863295.32, "ly": 10892774.15, "vs": -0.095}}, {"m": "POS Units", "lw": {"ty": 2839, "ly": 3096, "vs": -0.083}, "l4w": {"ty": 10227, "ly": 9027, "vs": 0.133}, "l13w": {"ty": 54084, "ly": 47509, "vs": 0.138}, "ytd": {"ty": 324408, "ly": 333335, "vs": -0.027}}, {"m": "Comp POS Sales", "lw": {"ty": 18787.54, "ly": 25581.89, "vs": -0.266}, "l4w": {"ty": 70089.47, "ly": 90300.1, "vs": -0.224}, "l13w": {"ty": 613180.23, "ly": 743558.01, "vs": -0.175}, "ytd": {"ty": 6521354.58, "ly": 7115644.61, "vs": -0.084}}, {"m": "AUR", "lw": {"ty": 24.67, "ly": 24.02, "vs": 0.027}, "l4w": {"ty": 24.59, "ly": 28.69, "vs": -0.143}, "l13w": {"ty": 27.85, "ly": 33.02, "vs": -0.157}, "ytd": {"ty": 30.4, "ly": 32.68, "vs": -0.07}}, {"m": "Sales Per Traited Store Week", "lw": {"ty": 14.15, "ly": 20.05, "vs": -0.294}, "l4w": {"ty": 12.71, "ly": 17.46, "vs": -0.272}, "l13w": {"ty": 23.41, "ly": 31.46, "vs": -0.256}, "ytd": {"ty": 42.19, "ly": 49.8, "vs": -0.153}}, {"m": "Units Per Traited Store Week", "lw": {"ty": 0.574, "ly": 0.835, "vs": -0.313}, "l4w": {"ty": 0.517, "ly": 0.609, "vs": -0.151}, "l13w": {"ty": 0.841, "ly": 0.953, "vs": -0.117}, "ytd": {"ty": 1.388, "ly": 1.524, "vs": -0.089}}, {"m": "Store Return $", "lw": {"ty": 0, "ly": 53, "vs": -1}, "l4w": {"ty": 0, "ly": 123, "vs": -1}, "l13w": {"ty": 0, "ly": 524.89, "vs": -1}, "ytd": {"ty": 364.94, "ly": 2440.56, "vs": -0.85}}]}, {"g": "Profitability", "rows": [{"m": "IMU %", "lw": {"ty": 0.59887, "ly": 0.54278, "vs": 561}, "l4w": {"ty": 0.59663, "ly": 0.57792, "vs": 187}, "l13w": {"ty": 0.61641, "ly": 0.55853, "vs": 579}, "ytd": {"ty": 0.61795, "ly": 0.56443, "vs": 535}}, {"m": "Maintained Margin % of Sales", "lw": {"ty": 0.51828, "ly": -1.60241, "vs": 21207}, "l4w": {"ty": 0.51522, "ly": -0.09973, "vs": 6150}, "l13w": {"ty": 0.54224, "ly": 0.39971, "vs": 1425}, "ytd": {"ty": 0.58086, "ly": 0.52193, "vs": 589}}, {"m": "Markdown $", "lw": {"ty": 14069.1, "ly": 348854.77, "vs": -0.96}, "l4w": {"ty": 50759.96, "ly": 415866.43, "vs": -0.878}, "l13w": {"ty": 291204, "ly": 564362.84, "vs": -0.484}, "ytd": {"ty": 957663.53, "ly": 1062792.24, "vs": -0.099}}, {"m": "Markdown % of Sales", "lw": {"ty": 0.20091, "ly": 4.69183, "vs": -44909}, "l4w": {"ty": 0.20181, "ly": 1.6055, "vs": -14037}, "l13w": {"ty": 0.19336, "ly": 0.35976, "vs": -1664}, "ytd": {"ty": 0.09709, "ly": 0.09757, "vs": -5}}]}, {"g": "Inventory Efficiency", "rows": [{"m": "Store Retail Turns", "lw": {"ty": 2.972, "ly": 1.906, "vs": 0.56}, "l4w": {"ty": 2.66, "ly": 1.566, "vs": 0.699}, "l13w": {"ty": 4.218, "ly": 2.818, "vs": 0.497}, "ytd": {"ty": 6.38, "ly": 6.188, "vs": 0.031}}, {"m": "GMROII", "lw": {"ty": 3.742, "ly": -6.515, "vs": -1.574}, "l4w": {"ty": 3.326, "ly": -0.346, "vs": -10.605}, "l13w": {"ty": 5.63, "ly": 2.558, "vs": 1.201}, "ytd": {"ty": 8.878, "ly": 6.959, "vs": 0.276}}, {"m": "Total Inventory at Retail", "lw": {"ty": 3724838.12, "ly": 2053769.96, "vs": 0.814}, "l4w": {"ty": 3757530.41, "ly": 2255221.94, "vs": 0.666}, "l13w": {"ty": 3769306.67, "ly": 2867677.19, "vs": 0.314}, "ytd": {"ty": 3397032.88, "ly": 3882401.19, "vs": -0.125}}, {"m": "Store WOS", "lw": {"ty": 12.264, "ly": 28.063, "vs": -0.563}, "l4w": {"ty": 9.737, "ly": 21.302, "vs": -0.543}, "l13w": {"ty": 8.019, "ly": 14.107, "vs": -0.432}, "ytd": {"ty": 6.942, "ly": 7.705, "vs": -0.099}}, {"m": "Warehouse WOS", "lw": {"ty": 16.371, "ly": 0.705, "vs": 22.237}, "l4w": {"ty": 15.064, "ly": 0.898, "vs": 15.772}, "l13w": {"ty": 9.581, "ly": 2.465, "vs": 2.887}, "ytd": {"ty": 3.381, "ly": 2.91, "vs": 0.162}}, {"m": "Net Receipts at Retail", "lw": {"ty": 78847.14, "ly": 4060.64, "vs": 18.417}, "l4w": {"ty": 284857.32, "ly": 224856.98, "vs": 0.267}, "l13w": {"ty": 1265773.12, "ly": 1366549.2, "vs": -0.074}, "ytd": {"ty": 11326808.01, "ly": 12083652.56, "vs": -0.063}}]}, {"g": "Replenishment", "rows": [{"m": "Repl Instock %", "lw": {"ty": 0.96932, "ly": 0.88195, "vs": 874}, "l4w": {"ty": 0.96394, "ly": 0.89451, "vs": 694}, "l13w": {"ty": 0.96131, "ly": 0.87917, "vs": 821}, "ytd": {"ty": 0.85947, "ly": 0.77265, "vs": 868}}, {"m": "Valid Item-Store Placements", "lw": {"ty": 4922, "ly": 3660, "vs": 0.345}, "l4w": {"ty": 4928, "ly": 3666, "vs": 0.344}, "l13w": {"ty": 4950, "ly": 5376, "vs": -0.079}, "ytd": {"ty": 9948, "ly": 13475, "vs": -0.262}}, {"m": "In Full %", "lw": {"ty": null, "ly": null, "vs": null}, "l4w": {"ty": null, "ly": null, "vs": null}, "l13w": {"ty": null, "ly": null, "vs": null}, "ytd": {"ty": null, "ly": null, "vs": null}}, {"m": "On Time %", "lw": {"ty": null, "ly": null, "vs": null}, "l4w": {"ty": null, "ly": null, "vs": null}, "l13w": {"ty": null, "ly": null, "vs": null}, "ytd": {"ty": null, "ly": null, "vs": null}}]}], "trend": [{"wk": 1, "end": "Feb 6", "ty": 77800.77, "ly": 134214, "fc": null}, {"wk": 2, "end": "Feb 13", "ty": 78551.53, "ly": 128594.87, "fc": null}, {"wk": 3, "end": "Feb 20", "ty": 71353.2, "ly": 185824.46, "fc": null}, {"wk": 4, "end": "Feb 27", "ty": 109432, "ly": 213009.29, "fc": null}, {"wk": 5, "end": "Mar 6", "ty": 56240.8, "ly": 183980.87, "fc": null}, {"wk": 6, "end": "Mar 13", "ty": 62012.43, "ly": 178178.13, "fc": null}, {"wk": 7, "end": "Mar 20", "ty": 137100, "ly": 154372.04, "fc": null}, {"wk": 8, "end": "Mar 27", "ty": 199469.54, "ly": 180262.2, "fc": null}, {"wk": 9, "end": "Apr 3", "ty": 195777.51, "ly": 192053.94, "fc": null}, {"wk": 10, "end": "Apr 10", "ty": 215904.23, "ly": 202744.46, "fc": null}, {"wk": 11, "end": "Apr 17", "ty": 259817.32, "ly": 265710.78, "fc": null}, {"wk": 12, "end": "Apr 24", "ty": 255510.79, "ly": 296268.44, "fc": null}, {"wk": 13, "end": "May 1", "ty": 237937.3, "ly": 317990.7, "fc": null}, {"wk": 14, "end": "May 8", "ty": 239014.15, "ly": 321199.64, "fc": null}, {"wk": 15, "end": "May 15", "ty": 271967.33, "ly": 382151.68, "fc": null}, {"wk": 16, "end": "May 22", "ty": 317908.11, "ly": 427956.74, "fc": null}, {"wk": 17, "end": "May 29", "ty": 350306.73, "ly": 439973.16, "fc": null}, {"wk": 18, "end": "Jun 5", "ty": 370988.1, "ly": 413703.35, "fc": null}, {"wk": 19, "end": "Jun 12", "ty": 400385.66, "ly": 456365.46, "fc": null}, {"wk": 20, "end": "Jun 19", "ty": 444382.14, "ly": 493244.76, "fc": null}, {"wk": 21, "end": "Jun 26", "ty": 418780.42, "ly": 442216.01, "fc": null}, {"wk": 22, "end": "Jul 3", "ty": 777365.84, "ly": 900268.76, "fc": null}, {"wk": 23, "end": "Jul 10", "ty": 620767.54, "ly": 300715.74, "fc": null}, {"wk": 24, "end": "Jul 17", "ty": 377194.15, "ly": 276772.67, "fc": null}, {"wk": 25, "end": "Jul 24", "ty": 302285.22, "ly": 252550.46, "fc": null}, {"wk": 26, "end": "Jul 31", "ty": 251465.05, "ly": 238605.61, "fc": null}, {"wk": 27, "end": "Aug 7", "ty": 220057.07, "ly": 249777.35, "fc": null}, {"wk": 28, "end": "Aug 14", "ty": 213864.32, "ly": 235652.74, "fc": null}, {"wk": 29, "end": "Aug 21", "ty": 189319.69, "ly": 213264.82, "fc": null}, {"wk": 30, "end": "Aug 28", "ty": 187096.99, "ly": 230903.04, "fc": null}, {"wk": 31, "end": "Sep 4", "ty": 220991.01, "ly": 229391.04, "fc": null}, {"wk": 32, "end": "Sep 11", "ty": 226211.71, "ly": 186120.68, "fc": null}, {"wk": 33, "end": "Sep 18", "ty": 186340.46, "ly": 198458.81, "fc": null}, {"wk": 34, "end": "Sep 25", "ty": 173541.33, "ly": 172560.49, "fc": null}, {"wk": 35, "end": "Oct 2", "ty": 161148.25, "ly": 169937.72, "fc": null}, {"wk": 36, "end": "Oct 9", "ty": 162913.59, "ly": 173739.22, "fc": null}, {"wk": 37, "end": "Oct 16", "ty": 140577.18, "ly": 139191.19, "fc": null}, {"wk": 38, "end": "Oct 23", "ty": 128511.29, "ly": 136436.65, "fc": null}, {"wk": 39, "end": "Oct 30", "ty": 119830.67, "ly": 135478.18, "fc": null}, {"wk": 40, "end": "Nov 6", "ty": 101874.54, "ly": 102135.54, "fc": 116995.42}, {"wk": 41, "end": "Nov 13", "ty": 79778.8, "ly": 81772.29, "fc": 107180.15}, {"wk": 42, "end": "Nov 20", "ty": 60476.13, "ly": 68100.1, "fc": 89293.09}, {"wk": 43, "end": "Nov 27", "ty": 67239.05, "ly": 70543.12, "fc": 89806.88}, {"wk": 44, "end": "Dec 4", "ty": 53777.75, "ly": 46029.31, "fc": 77473.49}, {"wk": 45, "end": "Dec 11", "ty": 70027.63, "ly": 74353.64, "fc": 76689.46}, {"wk": 46, "end": "Dec 18", "ty": null, "ly": 98766.59, "fc": 79325.91}, {"wk": 47, "end": "Dec 25", "ty": null, "ly": 135410.2, "fc": 92592.28}, {"wk": 48, "end": "Jan 1", "ty": null, "ly": 83285.83, "fc": 58075.51}, {"wk": 49, "end": "Jan 8", "ty": null, "ly": 58901.88, "fc": 41851.46}, {"wk": 50, "end": "Jan 15", "ty": null, "ly": 59262.1, "fc": 42043.76}, {"wk": 51, "end": "Jan 22", "ty": null, "ly": 54956.44, "fc": 39439.51}, {"wk": 52, "end": "Jan 29", "ty": null, "ly": 51073.18, "fc": 12413.45}], "inv": {"store": {"ty": 1225058.87, "ly": 2028771.5}, "dc": {"ty": 3310627.67, "ly": 10292221.84}, "tot": {"ty": 4535686.54, "ly": 12320993.34}, "ships": {"ty": 78847.14, "ly": 4060.64}}, "items": [{"num": "554621536", "vsn": "6028", "desc": "OT OVSZ MESH CHR-BLU", "lw": null, "lwly": null, "ytd": 0, "ytdly": -29.68, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -2, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "565700788", "vsn": "6044", "desc": "OT LOUNGE CHR W/FTRT", "lw": null, "lwly": null, "ytd": 0, "ytdly": 0, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": 0, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "565762794", "vsn": "8214", "desc": "OT TENSN ROCKER CHR", "lw": 0, "lwly": 12048.08, "ytd": 55151.83, "ytdly": 2346415.49, "lwu": 0, "lwuly": 256, "ytdu": 2071, "ytduly": 45951, "stores": 0, "ins": null, "insly": null, "oh": 4, "it": 0, "dcoh": 0, "fc": null}, {"num": "567085491", "vsn": "8214", "desc": "OT TENSION ROCKR PDQ", "lw": null, "lwly": null, "ytd": 0, "ytdly": -49.97, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -1, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "572115576", "vsn": "6045", "desc": "OT LOUNGE CHR W/FTRT", "lw": 0, "lwly": 0, "ytd": 29.88, "ytdly": 528.67, "lwu": 0, "lwuly": 0, "ytdu": 1, "ytduly": 34, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "572631148", "vsn": "6030", "desc": "OT OVSZ MESH CHR BLK", "lw": null, "lwly": null, "ytd": -14.84, "ytdly": 0, "lwu": null, "lwuly": null, "ytdu": -1, "ytduly": 0, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "572631150", "vsn": "6036", "desc": "OT OVSZ MESH CHR GRY", "lw": null, "lwly": null, "ytd": 0, "ytdly": 0, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": 0, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "577489199", "vsn": "6043", "desc": "OT OVSZ COOLER CHR P", "lw": 0, "lwly": 0, "ytd": 13, "ytdly": 61.6, "lwu": 0, "lwuly": 0, "ytdu": 1, "ytduly": 5, "stores": 0, "ins": null, "insly": null, "oh": 1, "it": 0, "dcoh": 0, "fc": null}, {"num": "577489200", "vsn": "6041", "desc": "OT OVSZ COOLER CHR B", "lw": 0, "lwly": 0, "ytd": 47.2, "ytdly": 0, "lwu": 0, "lwuly": 0, "ytdu": 7, "ytduly": 0, "stores": 0, "ins": null, "insly": null, "oh": 4, "it": 0, "dcoh": 0, "fc": null}, {"num": "577567017", "vsn": "6017", "desc": "OT TACO CHAIR", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": -0.27, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": -2, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "578458294", "vsn": "6041", "desc": "OT OVSZ COOLER CHR B", "lw": null, "lwly": null, "ytd": 0, "ytdly": -7, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -1, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "578720505", "vsn": "6017", "desc": "OT TACO CHAIR", "lw": null, "lwly": null, "ytd": 0, "ytdly": -8.16, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -1, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "586986072", "vsn": "6042", "desc": "OT FTRT WT CL CF", "lw": null, "lwly": null, "ytd": 0, "ytdly": 9, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": 1, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "587056328", "vsn": "6043", "desc": "OT OVSZ COOLER CHR P", "lw": null, "lwly": null, "ytd": -38.73, "ytdly": -62.18, "lwu": null, "lwuly": null, "ytdu": -3, "ytduly": -5, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "587056351", "vsn": "6041", "desc": "OT OVSZ COOLER CHR B", "lw": 0, "lwly": 0, "ytd": 39.68, "ytdly": 5.02, "lwu": 0, "lwuly": 0, "ytdu": 3, "ytduly": 1, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "587056766", "vsn": "8214", "desc": "OT TENSION ROCKR CHR", "lw": 0, "lwly": 87, "ytd": -12, "ytdly": 99.9, "lwu": 0, "lwuly": 2, "ytdu": 4, "ytduly": 5, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "587181065", "vsn": "6048", "desc": "OT OVSZ CL CHR BP", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": 36, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 4, "stores": 0, "ins": null, "insly": null, "oh": 8, "it": 0, "dcoh": 0, "fc": null}, {"num": "587181066", "vsn": "6047", "desc": "OT OVSZ CL CHR SF", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": 0, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 0, "stores": 0, "ins": null, "insly": null, "oh": 4, "it": 0, "dcoh": 0, "fc": null}, {"num": "596864715", "vsn": "6052", "desc": "OT LOUNGE CHR W/FTRT", "lw": 0, "lwly": 0, "ytd": 22, "ytdly": 36427.39, "lwu": 0, "lwuly": 0, "ytdu": 1, "ytduly": 3730, "stores": 0, "ins": null, "insly": null, "oh": 5, "it": 0, "dcoh": 0, "fc": null}, {"num": "596880812", "vsn": "6054", "desc": "OT OVSZ CL CHR BASIL", "lw": 103, "lwly": 51271.4, "ytd": 345627.06, "ytdly": 8055766.04, "lwu": 19, "lwuly": 2437, "ytdu": 23429, "ytduly": 263118, "stores": 0, "ins": null, "insly": 0.90873, "oh": 288, "it": 0, "dcoh": 0, "fc": null}, {"num": "597106918", "vsn": "6060", "desc": "OT OVSZ COOL CHR AQU", "lw": 0, "lwly": 634.96, "ytd": 946.38, "ytdly": 5386.61, "lwu": 0, "lwuly": 79, "ytdu": 65, "ytduly": 437, "stores": 0, "ins": null, "insly": null, "oh": 54, "it": 0, "dcoh": 0, "fc": null}, {"num": "597258290", "vsn": "6054", "desc": "OT OVSZ COOL CHR BAS", "lw": null, "lwly": null, "ytd": 0, "ytdly": -819.56, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -58, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "597258291", "vsn": "6058", "desc": "OT OVSZ CL CHR MOUTA", "lw": null, "lwly": null, "ytd": 0, "ytdly": -479.72, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -20, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "597268985", "vsn": "6057", "desc": "OT OVSZ COOL CHR RB", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": 34.98, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 2, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "597268989", "vsn": "6019", "desc": "OT CAMP PATCH CHAIR", "lw": 0, "lwly": 0, "ytd": 54.94, "ytdly": 199.82, "lwu": 0, "lwuly": 0, "ytdu": 4, "ytduly": 18, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "597365141", "vsn": "6063", "desc": "OT OVZ CHR WEAVE RWB", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": -72.43, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 0, "stores": 0, "ins": null, "insly": null, "oh": 4, "it": 0, "dcoh": 0, "fc": null}, {"num": "597365145", "vsn": "6056", "desc": "OT OVSZ COOL CHR WC", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": 44.98, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 6, "stores": 0, "ins": null, "insly": null, "oh": 12, "it": 0, "dcoh": 0, "fc": null}, {"num": "597365147", "vsn": "6051", "desc": "OT OVSZ COOL CHR AVO", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": 20, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 4, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "598315136", "vsn": "6060", "desc": "OT OVSZ COOL CHR AQU", "lw": null, "lwly": null, "ytd": 0, "ytdly": -32.47, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -2, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "598315137", "vsn": "6054", "desc": "OT OVSZ COOL CHR BAS", "lw": null, "lwly": null, "ytd": 0, "ytdly": 119.92, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": 4, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "654732941", "vsn": "24498090", "desc": "OT ROCKER WT SHADE", "lw": 0, "lwly": 65.5, "ytd": 385.55, "ytdly": 195315.09, "lwu": 0, "lwuly": 5, "ytdu": 27, "ytduly": 8837, "stores": 0, "ins": null, "insly": null, "oh": 5, "it": 0, "dcoh": 0, "fc": null}, {"num": "655243036", "vsn": "6065", "desc": "OT OVSZ COOLER CHR G", "lw": 0, "lwly": 0, "ytd": 0, "ytdly": 318.8, "lwu": 0, "lwuly": 0, "ytdu": 0, "ytduly": 15, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "655310347", "vsn": "8216", "desc": "OT TEN ROC CHR WT CP", "lw": null, "lwly": null, "ytd": 0, "ytdly": -55, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": -1, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}, {"num": "658002016", "vsn": "6058", "desc": "OT OVSZ CL CHR MOUTA", "lw": 79.5, "lwly": 64, "ytd": 295.58, "ytdly": 105738.98, "lwu": 3, "lwuly": 4, "ytdu": 22, "ytduly": 6986, "stores": 0, "ins": null, "insly": null, "oh": 9, "it": 0, "dcoh": 0, "fc": null}, {"num": "676088877", "vsn": "9054", "desc": "OT OVSZ COOL CHR BAS", "lw": 0, "lwly": 3190.02, "ytd": 18628.05, "ytdly": 39772.95, "lwu": 0, "lwuly": 145, "ytdu": 1160, "ytduly": 1650, "stores": 0, "ins": null, "insly": null, "oh": 0, "it": 0, "dcoh": 0, "fc": null}, {"num": "676564310", "vsn": "9214", "desc": "OT TENSION ROCKING", "lw": 0, "lwly": 6992.68, "ytd": 41100.88, "ytdly": 108089.35, "lwu": 0, "lwuly": 168, "ytdu": 1662, "ytduly": 2620, "stores": 0, "ins": null, "insly": 0.84917, "oh": 60, "it": 0, "dcoh": 0, "fc": null}, {"num": "679070202", "vsn": "8213", "desc": "OT TENSION ROCKING", "lw": 19147.11, "lwly": 0, "ytd": 2325116.66, "ytdly": 0, "lwu": 350, "lwuly": 0, "ytdu": 42481, "ytduly": 0, "stores": 2883, "ins": 0.99123, "insly": null, "oh": 13768, "it": 36, "dcoh": 13684, "fc": 468}, {"num": "680290662", "vsn": "9055", "desc": "OT OVSZ MESH CHR", "lw": 50698.02, "lwly": 0, "ytd": 7075902.2, "ytdly": 0, "lwu": 2467, "lwuly": 0, "ytdu": 253474, "ytduly": 0, "stores": 2066, "ins": 0.93874, "insly": null, "oh": 18090, "it": 590, "dcoh": 57425, "fc": 2011}, {"num": "680884189", "vsn": "9055", "desc": "OT OVSZ MESH CHR", "lw": null, "lwly": null, "ytd": 0, "ytdly": 0, "lwu": null, "lwuly": null, "ytdu": 0, "ytduly": 0, "stores": null, "ins": null, "insly": null, "oh": null, "it": null, "dcoh": 0, "fc": null}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f$=n=>n==null?"—":n<0?"−"+f$(-n):(Math.abs(n)>=1e6?"$"+(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?"$"+(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":"$"+n.toFixed(2));
+const fN=n=>n==null?"—":Math.round(n).toLocaleString("en-US");
+const fP=n=>n==null?"—":(n*100).toFixed(1)+"%";
+const fD=(n,d=1)=>n==null?"—":n.toFixed(d);
+const chg=(v,ly)=>{ if(v==null)return '<span class="muted">n/m</span>';
+  if(ly!=null&&ly<=0)return '<span class="muted">n/m</span>';
+  const c=v>=0?"up":"down"; const s=Math.abs(v)>=10?(v>0?"+":"−")+Math.round(Math.abs(v)+1)+"×":(v>0?"+":"−")+Math.abs(v*100).toFixed(0)+"%";
+  return `<span class="${c}">${s}</span>`;};
+const chgB=v=>v==null?'<span class="muted">n/m</span>':`<span class="${v>=0?"up":"down"}">${v>=0?"+":"−"}${(Math.abs(v)/100).toFixed(1)} pts</span>`;
+const tile=(l,n,c)=>`<div class="card kpi"><div class="label">${l}</div><div class="num">${n}</div><div class="cap">${c}</div></div>`;
+const fmtMetric=(m,v)=>{
+  if(v==null)return"—";
+  if(/%/.test(m))return fP(v);
+  if(/Sales|\$|Receipts|Inventory at|Return/.test(m)&&!/Per Traited/.test(m))return f$(v);
+  if(/Per Traited|AUR/.test(m))return /Units/.test(m)?fD(v,3):"$"+v.toFixed(2);
+  if(/Units|Placements/.test(m))return fN(v);
+  return fD(v,2);
+};
+
+const pct=(t,l)=>(t!=null&&l!=null&&l>0)?t/l-1:null;
+const dir=v=>v<0?"down":"up";
+const P=v=>Math.abs(v*100).toFixed(1)+"%";
+const tc=s=>String(s).toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\bOt\b/,"OT").replace(/\bOvsz\b/,"OVSZ").replace(/\bCl\b/,"CL").replace(/\bWt\b/,"WT");
+const K={};D.kpi.forEach(g=>g.rows.forEach(r=>K[r.m]=r));
+const isPct=m=>/%/.test(m);
+const vsCell=(m,o)=>isPct(m)?chgB(o.vs):(o.vs==null?'<span class="muted">n/m</span>':chg(o.vs,o.ly));
+// Cover
+const s=K["POS Sales"], u=K["POS Units"], ins=K["Repl Instock %"], aur=K["AUR"];
+const lwc=s.lw.vs, ytc=s.ytd.vs;
+const prev=D.trend.find(t=>t.wk===D.wk-1), cur=D.trend.find(t=>t.wk===D.wk), wow=pct(cur.ty,prev.ty);
+$("coverTitle").textContent=`Week ${D.wk}: sales ${dir(lwc)} ${P(lwc)} vs LY. The year is ${dir(ytc)} ${P(ytc)}.`;
+$("coverSub").textContent=`Walmart week ${D.wk}, ending Friday ${D.end}. Sales were ${dir(wow)} ${P(wow)} on week ${D.wk-1} as units ran ${dir(u.lw.vs)} ${P(u.lw.vs)} vs LY and AUR rose to $${aur.lw.ty.toFixed(2)}.`;
+$("heroKpis").innerHTML=
+  tile("LW POS sales",f$(s.lw.ty),`${chg(lwc,s.lw.ly)} vs LY (${f$(s.lw.ly)})`)+
+  tile("LW POS units",fN(u.lw.ty),`${chg(u.lw.vs,u.lw.ly)} vs LY (${fN(u.lw.ly)})`)+
+  tile("YTD POS sales",f$(s.ytd.ty),`${chg(ytc,s.ytd.ly)} vs LY (${f$(s.ytd.ly)})`)+
+  tile("LW in-stock",fP(ins.lw.ty),`${chgB(ins.lw.vs)} vs LY (${fP(ins.lw.ly)})`);
+// Scorecard
+const PER=[["lw","LW"],["l4w","L4W"],["l13w","L13W"],["ytd","YTD"]];
+let per="lw";
+function score(){
+  const lab=PER.find(p=>p[0]===per)[1];
+  $("scoreTabs").innerHTML=PER.map(([k,t])=>`<button class="tab" aria-pressed="${k===per}" data-k="${k}">${t}</button>`).join("");
+  $("scoreTabs").querySelectorAll("button").forEach(x=>x.onclick=()=>{per=x.dataset.k;score();});
+  const T=[["POS Sales",f$],["POS Units",fN],["Repl Instock %",fP],["IMU %",fP]];
+  $("scoreKpis").innerHTML=T.map(([m,f])=>{const o=K[m][per];return tile(`${lab} ${m.replace("Repl Instock %","in-stock")}`,f(o.ty),`${vsCell(m,o)} vs LY (${f(o.ly)})`);}).join("");
+  let h=`<thead><tr><th>Metric</th><th class="sel">TY</th><th>LY</th><th>vs LY</th></tr></thead><tbody>`;
+  D.kpi.forEach(g=>{h+=`<tr class="grp"><td colspan="4">${esc(g.g)}</td></tr>`;
+    g.rows.forEach(r=>{const o=r[per]; if(o.ty==null&&o.ly==null)return;
+      h+=`<tr><td>${esc(r.m)}</td><td class="sel">${fmtMetric(r.m,o.ty)}</td><td>${fmtMetric(r.m,o.ly)}</td><td>${vsCell(r.m,o)}</td></tr>`;});});
+  $("scoreTable").innerHTML=h+`</tbody>`;
+}
+$("scoreTitle").textContent=`In-stock is up ${(ins.lw.vs/100).toFixed(1)} points to ${fP(ins.lw.ty)}. Sales per store still trail LY.`;
+score();
+// Trend
+const T=D.trend, W=640,H=260,L=44,Rr=8,Tp=12,B=28;
+const mx=Math.max(...T.map(t=>Math.max(t.ty||0,t.ly||0)))*1.08;
+const bw=(W-L-Rr)/T.length, y=v=>Tp+(H-Tp-B)*(1-v/mx);
+let sv="";
+for(let i=0;i<=4;i++){const v=mx*i/4;sv+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#D3D9DF" stroke-width="1"/><text x="${L-6}" y="${y(v)+3}" text-anchor="end" font-size="9">${v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1000)+"K"}</text>`;}
+const peak=Math.max(...T.map(t=>t.ty||0));
+T.forEach((t,i)=>{ if(t.ty!=null){const x=L+i*bw+1;
+  sv+=`<rect class="bar" data-i="${i}" x="${x}" y="${y(Math.max(t.ty,0))}" width="${Math.max(bw-2,1)}" height="${y(0)-y(Math.max(t.ty,0))}" rx="1.5" fill="${t.ty===peak?"var(--teal-deep)":"var(--teal)"}" stroke="var(--ink)" stroke-width="0.8" style="cursor:pointer"/>`;}
+  if(t.wk%4===1) sv+=`<text x="${L+i*bw+bw/2}" y="${H-10}" text-anchor="middle" font-size="9">WK ${t.wk}</text>`;});
+sv+=`<polyline fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" points="${T.map((t,i)=>`${L+i*bw+bw/2},${y(t.ly||0)}`).join(" ")}"/>`;
+$("trendChart").innerHTML=sv;
+$("trendChart").querySelectorAll(".bar").forEach(r=>r.onclick=()=>{const t=T[+r.dataset.i];
+  $("trendDetail").innerHTML=`Week ${t.wk} (ending ${esc(t.end)}): ${f$(t.ty)} TY vs ${f$(t.ly)} LY, ${chg(pct(t.ty,t.ly),t.ly)}.`;});
+const l4=K["POS Sales"].l4w.vs, l13=K["POS Sales"].l13w.vs;
+$("trendTitle").textContent=`The last four weeks ran ${dir(l4)} ${P(l4)} vs LY, better than the ${P(l13)} gap over 13 weeks.`;
+// Items
+const IT=D.items.filter(i=>(i.lw||0)||(i.lwly||0)||(i.ytd||0)||(i.ytdly||0)||(i.oh||0)>0);
+const shown=a=>IT.filter(i=>(i[a]||0)!==0||(i[a+"ly"]||0)!==0||(i.oh||0)>=10);
+let ip="lw";
+function items(){
+  $("itemTabs").innerHTML=[["lw","Last week"],["ytd","Year to date"]].map(([k,t])=>`<button class="tab" aria-pressed="${k===ip}" data-k="${k}">${t}</button>`).join("");
+  $("itemTabs").querySelectorAll("button").forEach(x=>x.onclick=()=>{ip=x.dataset.k;items();});
+  const a=ip, b=ip+"ly", au=ip+"u", bu=ip+"uly";
+  const rows=shown(a).sort((p,q)=>(q[a]||0)-(p[a]||0)||(q[b]||0)-(p[b]||0)||(q.oh||0)-(p.oh||0));
+  const tot=IT.reduce((x,i)=>x+(i[a]||0),0);
+  $("itemTable").innerHTML=`<thead><tr><th>Item</th><th class="sel">TY $</th><th>LY $</th><th>vs LY</th><th>TY units</th><th>% of sales</th><th>In-stock LW</th><th>Store OH</th></tr></thead><tbody>`+
+   rows.map(r=>`<tr${(r.lwu||0)<=0&&(r.oh||0)>=50?' class="flag"':""}><td>${esc(tc(r.desc))}<span class="sm">${esc(r.num)} · ${esc(r.vsn)}</span></td><td class="sel">${f$(r[a]||0)}</td><td>${f$(r[b]||0)}</td><td>${chg(pct(r[a],r[b]),r[b]||0)}</td><td>${fN(r[au]||0)}</td><td>${tot?fP((r[a]||0)/tot):"—"}</td><td>${r.ins==null?"—":fP(r.ins)}</td><td>${fN(r.oh||0)}</td></tr>`).join("")+`</tbody>`;
+}
+items();
+{ const top=IT.slice().sort((p,q)=>(q.lw||0)-(p.lw||0)); const t2=(top[0].lw+top[1].lw)/s.lw.ty;
+  $("itemTitle").textContent=`Two items made ${fP(t2)} of last week's sales.`; }
+// Notes
+{ const ico={up:'<path d="M6 22 L14 14 L19 18 L26 10" fill="none" stroke="currentColor" stroke-width="2"/>',dn:'<path d="M6 10 L14 18 L19 14 L26 22" fill="none" stroke="currentColor" stroke-width="2"/>',box:'<rect x="8" y="8" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>',alert:'<path d="M16 7 L26 25 L6 25 Z" fill="none" stroke="currentColor" stroke-width="2"/>'};
+  const note=(icon,bad,label,txt)=>`<div class="card row"><div class="tile" style="background:${bad?"#FDECE4":"var(--mint-soft)"}"><svg width="32" height="24" viewBox="0 0 32 32">${ico[icon]}</svg></div><div><div class="label">${esc(label)}</div><div class="note" style="margin-top:4px">${txt}</div></div></div>`;
+  const comp=K["Comp POS Sales"], spw=K["Sales Per Traited Store Week"], rcpt=K["Net Receipts at Retail"], md=K["Markdown $"];
+  const top=IT.slice().sort((p,q)=>(q.lw||0)-(p.lw||0))[0];
+  const slow=IT.filter(i=>(i.lwu||0)<=0&&(i.oh||0)>=50);
+  let h="";
+  h+=note("up",false,"Lead item",`${esc(tc(top.desc))} (${esc(top.num)}) sold ${f$(top.lw)} last week, ${fP(top.lw/s.lw.ty)} of the total, at ${fP(top.ins)} in-stock.`);
+  h+=note(comp.lw.vs<0?"dn":"up",comp.lw.vs<0,"Comp sales",`Comp POS sales were ${f$(comp.lw.ty)} vs ${f$(comp.lw.ly)} LY (${chg(comp.lw.vs,comp.lw.ly)}). Sales per traited store week fell to ${"$"+spw.lw.ty.toFixed(2)} from ${"$"+spw.lw.ly.toFixed(2)}.`);
+  h+=note("box",false,"Receipts and markdowns",`Net receipts at retail were ${f$(rcpt.lw.ty)} vs ${f$(rcpt.lw.ly)} LY. Markdowns were ${f$(md.lw.ty)} vs ${f$(md.lw.ly)} LY.`);
+  if(slow.length) h+=note("alert",true,"Stock with no sales",`${slow.length} item${slow.length>1?"s":""} sold nothing last week with 50+ units in stores: ${slow.map(z=>`${esc(tc(z.desc))} (${fN(z.oh)} units)`).join(", ")}.`);
+  $("notes").innerHTML=h; }
+// Inventory
+{ const ti=K["Total Inventory at Retail"], wos=K["Store WOS"], dwos=K["Warehouse WOS"], rc=K["Net Receipts at Retail"];
+  const sum=k=>IT.reduce((a,i)=>a+(i[k]||0),0), so=sum("oh"), dc=sum("dcoh"), it=sum("it");
+  $("invTitle").textContent=`${f$(ti.lw.ty)} of inventory at retail, ${dir(ti.lw.vs)} ${P(ti.lw.vs)} vs LY.`;
+  $("invSub").textContent=`End of week ${D.wk}. Stores hold ${fN(so)} units, Walmart DCs hold ${fN(dc)} and ${fN(it)} are in transit.`;
+  const ink=h=>h.replace('card kpi','card ink kpi');
+  $("invKpis").innerHTML=[
+    tile("Inventory at retail",f$(ti.lw.ty),`${chg(ti.lw.vs,ti.lw.ly)} vs LY (${f$(ti.lw.ly)})`),
+    tile("Store WOS",fD(wos.lw.ty),`${chg(wos.lw.vs,wos.lw.ly)} vs LY (${fD(wos.lw.ly)})`),
+    tile("Warehouse WOS",fD(dwos.lw.ty),`${chg(dwos.lw.vs,dwos.lw.ly)} vs LY (${fD(dwos.lw.ly)})`),
+    tile("LW net receipts",f$(rc.lw.ty),`${chg(rc.lw.vs,rc.lw.ly)} vs LY (${f$(rc.lw.ly)})`)].map(ink).join("");
+  const oh=IT.filter(i=>(i.oh||0)>0).sort((a,b)=>b.oh-a.oh), to=so;
+  const show=oh.slice(0,5), rest=to-show.reduce((a,i)=>a+i.oh,0);
+  const rows=show.map(i=>[tc(i.desc)+" · "+i.num,i.oh]); if(rest>0) rows.push(["All other items",rest]);
+  $("mixBars").innerHTML=rows.map(([n,v])=>`<div class="bar-row"><span>${esc(n)}</span><div class="bar-track"><div class="bar-fill" style="width:${(v/to*100).toFixed(1)}%"></div></div><span>${fP(v/to)}</span></div>`).join(""); }
+
+}
+</script>
+</body>
+</html>
