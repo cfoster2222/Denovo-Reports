@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Denovo Walmart Weekly Report · Week 45</title>
+<meta name="claude:search" content="A one-page weekly retail sales recap for a consumer brand selling through a big-box retailer. Readers switch category and period tabs to see a KPI scorecard, a weekly sales bar chart against last year, an item table and a marketplace channel section. Charcoal and gold flat design with outlined cards, like a retailer scorecard or weekly sales dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#FFC222; --gold-deep:#E0A100; --gold-soft:#FFE7A3; --cream:#FFF6DC;
+  --sage:#DCE3CC; --sage-deep:#9DB386; --forest:#3F6B2E; --rust:#B4471F;
+  --stone:#F1F0EF; --stone-2:#E0DFDF; --charcoal:#2D2E2D; --ink:#202020;
+  --white:#FFFFFF; --gray:#5F6360; --gray-light:#A8A6A5;
+  --line:1.5px solid var(--ink); --radius:14px; --radius-pill:999px;
+  --font:'Inter Tight', Arial, sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;overflow-x:clip}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left))}
+section{border-bottom:var(--line)}
+.label{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.title{font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+.cover-title{font-size:clamp(40px,8vw,72px)}
+.h1{font-size:clamp(30px,6vw,48px)}
+.sub{font-size:clamp(17px,2.2vw,20px);margin:12px 0 0;max-width:65ch}
+.muted{color:var(--gray)}
+.pill{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:var(--line);border-radius:var(--radius-pill);padding:4px 12px;white-space:nowrap;background:var(--white)}
+.card{background:var(--white);border:var(--line);border-radius:var(--radius);padding:16px}
+.card.ink{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+.card.ink .muted{color:var(--gray-light)}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi .num{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;line-height:1.05;margin-top:8px;font-weight:500}
+.kpi .cap{font-size:14px;margin-top:6px}
+.up{color:var(--forest);font-weight:700}.down{color:var(--rust);font-weight:700}
+.card.ink .up{color:#B8D99A}.card.ink .down{color:#FFA98A}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px max(20px,env(safe-area-inset-left));border-bottom:var(--line);background:var(--charcoal);color:var(--white)}
+header.top img{height:46px;width:auto;display:block}
+.tag{display:none;color:var(--gold)}
+.bg-gold{background:var(--gold)}.bg-cream{background:var(--cream)}.bg-sage{background:var(--sage)}.bg-stone{background:var(--stone)}.bg-white{background:var(--white)}
+.bg-charcoal{background:var(--charcoal);color:var(--white)}.bg-goldsoft{background:var(--gold-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.tabs+.tabs{margin-top:8px}
+.tab{font-family:var(--font);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 18px;border:var(--line);border-radius:var(--radius-pill);background:var(--white);color:var(--ink);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--charcoal);color:var(--gold);border-color:var(--charcoal)}
+.tab:focus-visible{outline:3px solid var(--gold-deep);outline-offset:2px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);font-size:9px;font-weight:600;fill:var(--ink);text-transform:uppercase}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:var(--line);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{font-weight:700;font-size:10px;letter-spacing:.05em;text-transform:uppercase;text-align:right;padding:10px 12px;border-bottom:var(--line);background:var(--gold-soft);white-space:nowrap}
+td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--stone-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+td:first-child{background:var(--white);font-weight:600}
+th.sel{background:var(--gold)}
+td.sel{background:#FFFBEB}
+tr.grp td{background:var(--stone);font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+tr.grp td:first-child{background:var(--stone)}
+tr.flag td,tr.flag td:first-child{background:#FDECE4}
+td.desc{white-space:normal;min-width:240px;max-width:340px}
+td .sm{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.tile{flex:0 0 44px;width:44px;height:32px;display:grid;place-items:center;border:var(--line);border-radius:8px}
+.tile svg{width:18px;height:18px}
+.note{font-size:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border:1.2px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:0;border:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar-track{height:22px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-right:1.5px solid var(--ink);border-radius:6px}
+footer{padding:20px max(20px,env(safe-area-inset-left));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+@media (min-width:640px){
+  .wrap{padding-top:48px;padding-bottom:56px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .tag{display:block}
+}
+@media (min-width:1024px){
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="data:image/webp;base64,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" alt="Denovo">
+  <div class="label tag">Walmart weekly report</div>
+</header>
+
+<section class="bg-gold">
+  <div class="wrap">
+    <span class="pill bg-cream">Walmart × Denovo</span>
+    <h1 class="title cover-title" style="margin-top:16px" id="coverTitle"></h1>
+    <p class="sub" id="coverSub"></p>
+    <div class="kpis" style="margin-top:28px" id="heroKpis"></div>
+  </div>
+</section>
+
+<section class="bg-cream">
+  <div class="wrap">
+    <div class="label">01_Scorecard</div>
+    <h2 class="title h1" style="margin-top:10px" id="scoreTitle"></h2>
+    <p class="sub">Pick a category and a period. The highlighted columns follow the period you choose.</p>
+    <div class="tabs" role="group" aria-label="Category" id="catTabs"></div>
+    <div class="tabs" role="group" aria-label="Period" id="perTabs"></div>
+    <div class="kpis" id="scoreKpis" style="margin-top:16px"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="scoreTable"></table></div>
+    <p class="note muted" style="margin-top:10px">Percent metrics compare in points. “×” means a multiple of last year. “n/m” means last year was zero, so a change can’t be measured. Chairs had almost no Walmart sales last year, so its changes are very large.</p>
+  </div>
+</section>
+
+<section class="bg-stone">
+  <div class="wrap">
+    <div class="label">02_The season</div>
+    <h2 class="title h1" style="margin-top:10px" id="seasonTitle"></h2>
+    <p class="sub" id="seasonSub"></p>
+    <div class="card" style="margin-top:16px">
+      <div class="label">POS sales by Walmart week (WM week on the axis) · TY vs LY</div>
+      <svg class="chart" id="trendChart" viewBox="0 0 640 260" role="img" aria-label="Weekly POS sales, this year bars and last year line"></svg>
+      <div class="legend"><span><i style="background:var(--gold)"></i>This year</span><span><i style="background:var(--gold-deep)"></i>This year’s peak</span><span><i class="ln"></i>Last year</span></div>
+      <p class="note" id="trendDetail" style="margin:10px 0 0">Tap a bar for that week’s numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white">
+  <div class="wrap">
+    <div class="label">03_Items</div>
+    <h2 class="title h1" style="margin-top:10px" id="itemTitle"></h2>
+    <p class="sub">Items that sold last week, ranked by sales. Use the button under the table to see every item.</p>
+    <div class="tabs" role="group" aria-label="Item category" id="itemTabs"></div>
+    <div class="tbl-wrap" style="margin-top:16px"><table id="itemTable"></table></div>
+    <button class="tab" id="itemMore" style="margin-top:12px;text-transform:none;letter-spacing:0"></button>
+    <p class="note muted" style="margin-top:10px">Shaded rows had in-stock under 90% last week in stores where the item is set.</p>
+  </div>
+</section>
+
+<section class="bg-sage">
+  <div class="wrap">
+    <div class="label">04_Notes</div>
+    <h2 class="title h1" style="margin-top:10px">What to watch</h2>
+    <div class="grid" style="margin-top:16px" id="notes"></div>
+  </div>
+</section>
+
+<section class="bg-charcoal">
+  <div class="wrap">
+    <div class="label" style="color:var(--gold)">05_Marketplace</div>
+    <h2 class="title h1" style="margin-top:10px" id="mktTitle"></h2>
+    <p class="sub" style="color:var(--stone-2)" id="mktSub"></p>
+    <div class="kpis" style="margin-top:20px" id="mktKpis"></div>
+    <div class="card ink" style="margin-top:16px;border:1.5px solid var(--gray)">
+      <div class="label" style="color:var(--gold)">Marketplace sales by WM week · 2026</div>
+      <svg class="chart" id="mktChart" viewBox="0 0 640 220" role="img" aria-label="Weekly marketplace sales"></svg>
+      <p class="note" id="mktDetail" style="margin:10px 0 0;color:var(--stone-2)">Tap a bar for that week’s numbers.</p>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card ink" style="border:1.5px solid var(--gray)">
+        <div class="label" style="color:var(--gold)">YTD mix by category</div>
+        <div class="bars" id="mixBars"></div>
+      </div>
+      <div class="card ink" style="border:1.5px solid var(--gray)">
+        <div class="label" style="color:var(--gold)">Top items last week</div>
+        <div class="bars" id="mktTop"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Denovo · Walmart weekly report · Week 45 · Dec 2026</div>
+  <div class="muted">Confidential &amp; Proprietary</div>
+</footer>
+
+<script>
+{
+const D={"kpi": {"Overall": {"POS Sales": {"LW": [84684.64, 46300.38, 0.82903], "L4W": [304247.24, 154344.05, 0.97123], "L13W": [1735930.33, 632848.19, 1.74304], "YTD": [10150112.74, 4631887.32, 1.19136]}, "POS Units": {"LW": [2029, 1445, 0.40415], "L4W": [7242, 4709, 0.53791], "L13W": [41239, 17762, 1.32175], "YTD": [278530, 154644, 0.8011]}, "Comp POS Sales": {"LW": [30426.02, 20482.94, 0.48543], "L4W": [100965.58, 64510.57, 0.5651], "L13W": [605324.82, 359875.74, 0.68204], "YTD": [5910244.73, 3438246.71, 0.71897]}, "AUR": {"LW": [41.74, 32.04, 0.30258], "L4W": [42.01, 32.78, 0.28176], "L13W": [42.09, 35.63, 0.18145], "YTD": [36.44, 29.95, 0.21667]}, "Sales Per Traited Store Week": {"LW": [5.23, 2.69, 0.94503], "L4W": [4.7, 2.24, 1.09485], "L13W": [8.25, 2.83, 1.91699], "YTD": [13.62, 5.68, 1.39768]}, "Units Per Traited Store Week": {"LW": [0.125, 0.084, 0.49321], "L4W": [0.112, 0.068, 0.63436], "L13W": [0.196, 0.079, 1.46899], "YTD": [0.374, 0.19, 0.97069]}, "Store Return $": {"LW": [0, 0, null], "L4W": [0, 0, null], "L13W": [524.16, 185.08, 1.83207], "YTD": [1017.19, 503.98, 1.01831]}, "IMU %": {"LW": [0.54345, 0.38292, 1605.3], "L4W": [0.54432, 0.30465, 2396.7], "L13W": [0.53663, 0.3793, 1573.3], "YTD": [0.50663, 0.41848, 881.5]}, "Maintained Margin % of Sales": {"LW": [0.52631, -1.76748, 22937.8], "L4W": [0.52996, -0.62261, 11525.7], "L13W": [0.57734, -0.19764, 7749.7], "YTD": [0.46638, 0.37005, 963.3]}, "Markdown $": {"LW": [3179.43, 161347.18, -0.98029], "L4W": [9586.92, 205817.77, -0.95342], "L13W": [-152517.76, 588220.88, -1.25929], "YTD": [828143.08, 385745.64, 1.14686]}, "Markdown % of Sales": {"LW": [0.03754, 3.48479, -34472.5], "L4W": [0.03151, 1.3335, -13019.9], "L13W": [-0.08786, 0.92948, -10173.4], "YTD": [0.08159, 0.08328, -16.9]}, "Store Retail Turns": {"LW": [1.32, 0.848, 0.55641], "L4W": [1.197, 0.69, 0.73447], "L13W": [2.087, 0.927, 1.25156], "YTD": [3.277, 2.128, 0.54029]}, "GMROII": {"LW": [1.531, -2.177, -1.70337], "L4W": [1.4, -0.633, -3.21366], "L13W": [2.654, -0.296, -9.95735], "YTD": [2.971, 1.307, 1.27223]}, "Total Inventory at Retail": {"LW": [12257863.59, 3229984.49, 2.79502], "L4W": [12294292.39, 3317106.27, 2.70633], "L13W": [12562419.87, 3665220.38, 2.42747], "YTD": [9489947.88, 3981568.93, 1.38347]}, "Store WOS": {"LW": [41.599, 77.969, -0.46646], "L4W": [32.293, 77.427, -0.58292], "L13W": [19.873, 42.841, -0.53611], "YTD": [14.179, 20.494, -0.30814]}, "Warehouse WOS": {"LW": [27.264, 1.753, 14.554], "L4W": [29.426, 1.033, 27.487], "L13W": [17.358, 4.482, 2.873], "YTD": [11.049, 6.4, 0.726]}, "Net Receipts at Retail": {"LW": [80245.5, 4315.34, 17.59541], "L4W": [398300.42, 185779.9, 1.14394], "L13W": [1962721.94, 1409272.45, 0.39272], "YTD": [13067468.92, 6116730.92, 1.13635]}, "Repl Instock %": {"LW": [0.99158, 0.96726, 243.2], "L4W": [0.99052, 0.96948, 210.5], "L13W": [0.96243, 0.97235, -99.1], "YTD": [0.80908, 0.93225, -1231.7]}, "Valid Item-Store Placements": {"LW": [16150, 17172, -0.05952], "L4W": [16207, 17177, -0.05647], "L13W": [16225, 17207, -0.05707], "YTD": [36772, 27028, 0.36052]}, "In Full %": {"LW": [null, null, null], "L4W": [1, null, null], "L13W": [0.83784, null, null], "YTD": [0.40598, null, null]}, "On Time %": {"LW": [null, null, null], "L4W": [0, null, null], "L13W": [0, null, null], "YTD": [0, null, null]}}, "Chairs": {"POS Sales": {"LW": [53572.9, 87, 614.78046], "L4W": [200676.77, 87, 2305.62954], "L13W": [1257361.15, 1252.5, 1002.88116], "YTD": [6643646.36, 4072.7, 1630.26338]}, "POS Units": {"LW": [1026, 5, 204.2], "L4W": [3833, 5, 765.6], "L13W": [24875, 26, 955.73077], "YTD": [132428, 179, 738.82123]}, "Comp POS Sales": {"LW": [18292.18, 35, 521.63371], "L4W": [65079.5, 35, 1858.41429], "L13W": [425355.72, 1023.5, 414.58937], "YTD": [3783919.68, 3305.56, 1143.71366]}, "AUR": {"LW": [52.22, 17.4, 2.00088], "L4W": [52.36, 17.4, 2.00891], "L13W": [50.55, 48.17, 0.04928], "YTD": [50.17, 22.75, 1.20494]}, "Sales Per Traited Store Week": {"LW": [8.41, null, null], "L4W": [7.88, null, null], "L13W": [15.18, null, null], "YTD": [25.57, null, null]}, "Units Per Traited Store Week": {"LW": [0.161, null, null], "L4W": [0.15, null, null], "L13W": [0.3, null, null], "YTD": [0.51, null, null]}, "Store Return $": {"LW": [0, 0, null], "L4W": [0, 0, null], "L13W": [399.76, 0, null], "YTD": [399.76, 0, null]}, "IMU %": {"LW": [0.60552, null, null], "L4W": [0.60243, null, null], "L13W": [0.58512, null, null], "YTD": [0.5169, null, null]}, "Maintained Margin % of Sales": {"LW": [0.59127, null, null], "L4W": [0.59066, null, null], "L13W": [0.6499, null, null], "YTD": [0.50363, null, null]}, "Markdown $": {"LW": [1934.96, 9.94, 193.66398], "L4W": [5940.75, -6.56, -906.60213], "L13W": [-196318.31, -6.56, 29925.57165], "YTD": [182455.28, 804.12, 225.90056]}, "Markdown % of Sales": {"LW": [0.03612, 0.11425, -781.3], "L4W": [0.0296, -0.0754, 1050.1], "L13W": [-0.15614, -0.00524, -1509], "YTD": [0.02746, 0.19744, -1699.8]}, "Store Retail Turns": {"LW": [1.323, 2.309, -0.42688], "L4W": [1.23, 0.61, 1.01622], "L13W": [2.259, 2.64, -0.14417], "YTD": [3.14, 1.216, 1.5828]}, "GMROII": {"LW": [1.939, null, null], "L4W": [1.801, null, null], "L13W": [3.575, null, null], "YTD": [3.532, null, null]}, "Total Inventory at Retail": {"LW": [9220578.94, 1959.17, 4705.37001], "L4W": [9293854.37, 1853.2, 5014.04395], "L13W": [9600190.46, 1897.89, 5057.34515], "YTD": [6949347.21, 4166.15, 1667.04972]}, "Store WOS": {"LW": [36.856, 216, -0.82937], "L4W": [27.261, 123.429, -0.77914], "L13W": [17.004, 28.385, -0.40094], "YTD": [15.823, 43.272, -0.63434]}, "Warehouse WOS": {"LW": [78.27, null, null], "L4W": [67.517, null, null], "L13W": [39.687, null, null], "YTD": [13.37, null, null]}, "Net Receipts at Retail": {"LW": [39079.96, 0, null], "L4W": [175728.36, 0, null], "L13W": [935340.92, 0, null], "YTD": [9021470.76, 0, null]}, "Repl Instock %": {"LW": [0.98702, null, null], "L4W": [0.98617, null, null], "L13W": [0.97407, null, null], "YTD": [0.94939, null, null]}, "Valid Item-Store Placements": {"LW": [6352, 0, null], "L4W": [6354, 0, null], "L13W": [6370, 0, null], "YTD": [6404, 0, null]}, "In Full %": {"LW": [null, null, null], "L4W": [1, null, null], "L13W": [0.83784, null, null], "YTD": [0.40598, null, null]}, "On Time %": {"LW": [null, null, null], "L4W": [0, null, null], "L13W": [0, null, null], "YTD": [0, null, null]}}, "Hammocks": {"POS Sales": {"LW": [31111.74, 46213.38, -0.32678], "L4W": [103450.51, 154257.05, -0.32936], "L13W": [478449.22, 631595.69, -0.24248], "YTD": [3506346.42, 4627814.62, -0.24233]}, "POS Units": {"LW": [1003, 1440, -0.30347], "L4W": [3407, 4704, -0.27572], "L13W": [16362, 17736, -0.07747], "YTD": [146100, 154465, -0.05415]}, "Comp POS Sales": {"LW": [12133.84, 20447.94, -0.4066], "L4W": [35886.08, 64475.57, -0.44342], "L13W": [179969.1, 358852.24, -0.49849], "YTD": [2126325.05, 3434941.15, -0.38097]}, "AUR": {"LW": [31.02, 32.09, -0.03346], "L4W": [30.36, 32.79, -0.07406], "L13W": [29.24, 35.61, -0.17886], "YTD": [24, 29.96, -0.19895]}, "Sales Per Traited Store Week": {"LW": [3.17, 2.69, 0.18105], "L4W": [2.64, 2.24, 0.17656], "L13W": [3.75, 2.82, 0.3292], "YTD": [7.22, 5.68, 0.27276]}, "Units Per Traited Store Week": {"LW": [0.102, 0.084, 0.22194], "L4W": [0.087, 0.068, 0.27066], "L13W": [0.128, 0.079, 0.61873], "YTD": [0.301, 0.189, 0.58887]}, "Store Return $": {"LW": [0, 0, null], "L4W": [0, 0, null], "L13W": [124.4, 185.08, -0.32786], "YTD": [617.43, 503.98, 0.22511]}, "IMU %": {"LW": [0.48452, 0.38292, 1016], "L4W": [0.49843, 0.30465, 1937.9], "L13W": [0.49247, 0.3793, 1131.8], "YTD": [0.48373, 0.41848, 652.5]}, "Maintained Margin % of Sales": {"LW": [0.4639, -1.77139, 22352.9], "L4W": [0.48076, -0.62316, 11039.2], "L13W": [0.44601, -0.19879, 6448], "YTD": [0.38866, 0.37011, 185.5]}, "Markdown $": {"LW": [1244.47, 161337.24, -0.99229], "L4W": [3646.17, 205824.33, -0.98229], "L13W": [43800.55, 588227.44, -0.92554], "YTD": [645687.8, 384941.52, 0.67737]}, "Markdown % of Sales": {"LW": [0.04, 3.49114, -34511.4], "L4W": [0.03525, 1.33429, -12990.5], "L13W": [0.09155, 0.93134, -8397.9], "YTD": [0.18415, 0.08318, 1009.7]}, "Store Retail Turns": {"LW": [1.313, 0.847, 0.55048], "L4W": [1.138, 0.69, 0.65024], "L13W": [1.74, 0.926, 0.87985], "YTD": [3.573, 2.129, 0.67823]}, "GMROII": {"LW": [1.131, -2.18, -1.51866], "L4W": [1.012, -0.633, -2.59763], "L13W": [1.433, -0.298, -5.81263], "YTD": [2.109, 1.311, 0.60921]}, "Total Inventory at Retail": {"LW": [3037284.65, 3228025.32, -0.05909], "L4W": [2996144.46, 3315253.07, -0.09625], "L13W": [2960908.31, 3663322.49, -0.19174], "YTD": [2540219.1, 3977364.27, -0.36133]}, "Store WOS": {"LW": [47.623, 77.936, -0.38895], "L4W": [39.865, 77.407, -0.48499], "L13W": [25.218, 42.859, -0.4116], "YTD": [12.719, 20.464, -0.37845]}, "Warehouse WOS": {"LW": [16.038, 1.753, 8.149], "L4W": [18.256, 1.033, 16.674], "L13W": [10.851, 4.482, 1.421], "YTD": [9.596, 6.4, 0.499]}, "Net Receipts at Retail": {"LW": [41165.54, 4315.34, 8.53935], "L4W": [222572.06, 185779.9, 0.19804], "L13W": [1027381.02, 1409272.45, -0.27098], "YTD": [4045998.16, 6116730.92, -0.33854]}, "Repl Instock %": {"LW": [0.99454, 0.96726, 272.8], "L4W": [0.99335, 0.96948, 238.7], "L13W": [0.95487, 0.97235, -174.7], "YTD": [0.73183, 0.93225, -2004.2]}, "Valid Item-Store Placements": {"LW": [9798, 17172, -0.42942], "L4W": [9806, 17177, -0.42912], "L13W": [9808, 17207, -0.43], "YTD": [30321, 27028, 0.12184]}, "In Full %": {"LW": [null, null, null], "L4W": [null, null, null], "L13W": [null, null, null], "YTD": [null, null, null]}, "On Time %": {"LW": [null, null, null], "L4W": [null, null, null], "L13W": [null, null, null], "YTD": [null, null, null]}}}, "order": ["SALES", "POS Sales", "POS Units", "Comp POS Sales", "AUR", "Sales Per Traited Store Week", "Units Per Traited Store Week", "Store Return $", "PROFITABILITY", "IMU %", "Maintained Margin % of Sales", "Markdown $", "Markdown % of Sales", "INVENTORY EFFICIENCY", "Store Retail Turns", "GMROII", "Total Inventory at Retail", "Store WOS", "Warehouse WOS", "Net Receipts at Retail", "REPLENISHMENT", "Repl Instock %", "Valid Item-Store Placements", "In Full %", "On Time %"], "period_labels": {"LW": "202645 \u00b7 Dec 5 \u2013 Dec 11", "L4W": "202642 \u2013 202645 \u00b7 Nov 14 \u2013 Dec 11", "L13W": "202633 \u2013 202645 \u00b7 Sep 12 \u2013 Dec 11", "YTD": "202601 \u2013 202645 \u00b7 Jan 31 \u2013 Dec 11"}, "week": "Walmart week 202645 \u00b7 Sat Dec 5 \u2013 Fri Dec 11, 2026", "weeks": [{"wk": "01", "end": "Feb 6", "ty": 60745.54, "ly": 48759.91, "instock": 0.10039, "instock_ly": 0.80625}, {"wk": "02", "end": "Feb 13", "ty": 77899.71, "ly": 49243.6, "instock": 0.09979, "instock_ly": 0.8053}, {"wk": "03", "end": "Feb 20", "ty": 79274.34, "ly": 39417.76, "instock": 0.09092, "instock_ly": 0.75578}, {"wk": "04", "end": "Feb 27", "ty": 104519.29, "ly": 74544.7, "instock": 0.09056, "instock_ly": 0.75458}, {"wk": "05", "end": "Mar 6", "ty": 125687.69, "ly": 86206.54, "instock": 0.04192, "instock_ly": 0.61038}, {"wk": "06", "end": "Mar 13", "ty": 164968.99, "ly": 126224.37, "instock": 0.03956, "instock_ly": 0.95488}, {"wk": "07", "end": "Mar 20", "ty": 240294.26, "ly": 114427.79, "instock": 0.93604, "instock_ly": 0.97192}, {"wk": "08", "end": "Mar 27", "ty": 302593.78, "ly": 111845.6, "instock": 0.96526, "instock_ly": 0.96958}, {"wk": "09", "end": "Apr 3", "ty": 266543.98, "ly": 92133.34, "instock": 0.50778, "instock_ly": 0.96717}, {"wk": "10", "end": "Apr 10", "ty": 254915.47, "ly": 96047.74, "instock": 0.9543, "instock_ly": 0.96465}, {"wk": "11", "end": "Apr 17", "ty": 279945.78, "ly": 132801.32, "instock": 0.969, "instock_ly": 0.96827}, {"wk": "12", "end": "Apr 24", "ty": 281891.34, "ly": 133405.14, "instock": 0.97625, "instock_ly": 0.96883}, {"wk": "13", "end": "May 1", "ty": 257294.18, "ly": 118994.08, "instock": 0.9772, "instock_ly": 0.97432}, {"wk": "14", "end": "May 8", "ty": 259225.33, "ly": 128912.16, "instock": 0.97916, "instock_ly": 0.97638}, {"wk": "15", "end": "May 15", "ty": 308255.35, "ly": 162587.71, "instock": 0.97964, "instock_ly": 0.9722}, {"wk": "16", "end": "May 22", "ty": 327768.7, "ly": 157694.83, "instock": 0.97135, "instock_ly": 0.96935}, {"wk": "17", "end": "May 29", "ty": 317764.42, "ly": 179257.27, "instock": 0.96233, "instock_ly": 0.96668}, {"wk": "18", "end": "Jun 5", "ty": 329098.85, "ly": 174134.56, "instock": 0.95379, "instock_ly": 0.96726}, {"wk": "19", "end": "Jun 12", "ty": 322515.75, "ly": 181972.99, "instock": 0.94337, "instock_ly": 0.96656}, {"wk": "20", "end": "Jun 19", "ty": 359210.86, "ly": 203035.33, "instock": 0.94054, "instock_ly": 0.96201}, {"wk": "21", "end": "Jun 26", "ty": 340340.23, "ly": 167957.66, "instock": 0.89542, "instock_ly": 0.92326}, {"wk": "22", "end": "Jul 3", "ty": 600179.18, "ly": 231402.02, "instock": 0.87768, "instock_ly": 0.94674}, {"wk": "23", "end": "Jul 10", "ty": 498450.3, "ly": 153172.82, "instock": 0.87474, "instock_ly": 0.95305}, {"wk": "24", "end": "Jul 17", "ty": 323899.48, "ly": 151221.17, "instock": 0.8595, "instock_ly": 0.95638}, {"wk": "25", "end": "Jul 24", "ty": 288758.54, "ly": 145453.75, "instock": 0.84484, "instock_ly": 0.96483}, {"wk": "26", "end": "Jul 31", "ty": 269652.6, "ly": 126783.45, "instock": 0.8302, "instock_ly": 0.9721}, {"wk": "27", "end": "Aug 7", "ty": 239968.29, "ly": 126149.4, "instock": 0.81613, "instock_ly": 0.97394}, {"wk": "28", "end": "Aug 14", "ty": 244128.47, "ly": 110140.17, "instock": 0.80496, "instock_ly": 0.97874}, {"wk": "29", "end": "Aug 21", "ty": 205624.6, "ly": 91636.85, "instock": 0.78862, "instock_ly": 0.98326}, {"wk": "30", "end": "Aug 28", "ty": 198969.82, "ly": 108320.86, "instock": 0.78035, "instock_ly": 0.98177}, {"wk": "31", "end": "Sep 4", "ty": 233779.1, "ly": 103443.14, "instock": 0.75965, "instock_ly": 0.97931}, {"wk": "32", "end": "Sep 11", "ty": 250018.19, "ly": 71711.1, "instock": 0.79234, "instock_ly": 0.98184}, {"wk": "33", "end": "Sep 18", "ty": 218514.38, "ly": 73534.69, "instock": 0.85585, "instock_ly": 0.97945}, {"wk": "34", "end": "Sep 25", "ty": 198336.12, "ly": 65805.6, "instock": 0.92073, "instock_ly": 0.97889}, {"wk": "35", "end": "Oct 2", "ty": 182594.49, "ly": 72685.65, "instock": 0.93762, "instock_ly": 0.97549}, {"wk": "36", "end": "Oct 9", "ty": 166645.01, "ly": 62802.39, "instock": 0.96169, "instock_ly": 0.97374}, {"wk": "37", "end": "Oct 16", "ty": 156482.54, "ly": 58947.27, "instock": 0.96666, "instock_ly": 0.973}, {"wk": "38", "end": "Oct 23", "ty": 144133.43, "ly": 45117.14, "instock": 0.96942, "instock_ly": 0.97059}, {"wk": "39", "end": "Oct 30", "ty": 137864.26, "ly": 31458.01, "instock": 0.97446, "instock_ly": 0.97016}, {"wk": "40", "end": "Nov 6", "ty": 123285.65, "ly": 33097.44, "instock": 0.97919, "instock_ly": 0.97065}, {"wk": "41", "end": "Nov 13", "ty": 103827.21, "ly": 35055.95, "instock": 0.98377, "instock_ly": 0.97063}, {"wk": "42", "end": "Nov 20", "ty": 80050.85, "ly": 37159.65, "instock": 0.9889, "instock_ly": 0.97137}, {"wk": "43", "end": "Nov 27", "ty": 79286.32, "ly": 39650.22, "instock": 0.9903, "instock_ly": 0.97023}, {"wk": "44", "end": "Dec 4", "ty": 60225.43, "ly": 31233.8, "instock": 0.99131, "instock_ly": 0.96905}, {"wk": "45", "end": "Dec 11", "ty": 84684.64, "ly": 46300.38, "instock": 0.99158, "instock_ly": 0.96726}, {"wk": "46", "end": "Dec 18", "ty": null, "ly": 83861.76, "instock": null, "instock_ly": 0.9643}, {"wk": "47", "end": "Dec 25", "ty": null, "ly": 174200.34, "instock": null, "instock_ly": 0.18178}, {"wk": "48", "end": "Jan 1", "ty": null, "ly": 46075.93, "instock": null, "instock_ly": 0.17677}, {"wk": "49", "end": "Jan 8", "ty": null, "ly": 28843.67, "instock": null, "instock_ly": 0.14972}, {"wk": "50", "end": "Jan 15", "ty": null, "ly": 28630.55, "instock": null, "instock_ly": 0.07999}, {"wk": "51", "end": "Jan 22", "ty": null, "ly": 25179.92, "instock": null, "instock_ly": 0.07904}, {"wk": "52", "end": "Jan 29", "ty": null, "ly": 33304.69, "instock": null, "instock_ly": 0.10095}], "items": [{"num": "550401425", "vsn": "90065", "desc": "OT DELUXE RED CHAIR", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": null, "lwly": null, "u": null, "ytd": 50.68, "ytdly": 12.48, "stores": null, "instock": null, "oh": null}, {"num": "550401426", "vsn": "90064", "desc": "OT DELUXE BLUE CHAIR", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": null, "lwly": null, "u": null, "ytd": 13.48, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "556134681", "vsn": "96151", "desc": "1P TRAVEL HAMMOCK", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": -24.97, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "572115578", "vsn": "97297", "desc": "EQUIP 2P LIGHTD HMCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 792.5, "ytdly": 417.75, "stores": 0, "instock": null, "oh": 0}, {"num": "575423772", "vsn": "97262", "desc": "EQUIP EVO SLING", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 27, "ytdly": 0, "stores": 0, "instock": null, "oh": 0}, {"num": "577567013", "vsn": "97712", "desc": "EQUIP HMK BUG NET", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 791.66, "u": -1, "ytd": 17863.55, "ytdly": 133464.49, "stores": 0, "instock": null, "oh": 54}, {"num": "578189734", "vsn": "97716", "desc": "1P HAMMOCK RED", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 10, "ytdly": -16.25, "stores": null, "instock": null, "oh": null}, {"num": "585953644", "vsn": "99554", "desc": "ILLUMINATED HAMMOCK", "cat": "CAMPING SLEEP", "lw": 7, "lwly": 1929.77, "u": 1, "ytd": 112818.54, "ytdly": 334828.5, "stores": 0, "instock": null, "oh": 168}, {"num": "585953645", "vsn": "99555", "desc": "MOSQUITO HAMMOCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -74.82, "ytdly": 239.75, "stores": 0, "instock": null, "oh": 0}, {"num": "585953646", "vsn": "99356", "desc": "1P HAMMOCK-SOLID", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -18.91, "ytdly": 174.62, "stores": 0, "instock": null, "oh": 5}, {"num": "585953647", "vsn": "99357", "desc": "1P HAMMOCK-PRINT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 28.46, "ytdly": 220.43, "stores": 0, "instock": null, "oh": 4}, {"num": "585953648", "vsn": "99355", "desc": "2P HAMMOCK-PRINT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -59.59, "ytdly": 56.1, "stores": 0, "instock": null, "oh": 2}, {"num": "585953650", "vsn": "99358", "desc": "NYLON HAMMOCK SOLID", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 49.96, "ytdly": 188.53, "stores": 0, "instock": null, "oh": 0}, {"num": "585953651", "vsn": "99359", "desc": "NYLON HAMMOCK PRINT", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 331.75, "ytdly": 2098.81, "stores": null, "instock": null, "oh": null}, {"num": "585953652", "vsn": "99360", "desc": "EQP 1P RCYL SLD HMK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 28.02, "ytdly": 193.78, "stores": 0, "instock": null, "oh": 6}, {"num": "585965619", "vsn": "99361", "desc": "KIJARO UL HMMK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -10.47, "ytdly": 105.14, "stores": 0, "instock": null, "oh": 0}, {"num": "586015684", "vsn": "99517", "desc": "HANGING KIT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 16.08, "ytdly": 36.69, "stores": 0, "instock": null, "oh": 9}, {"num": "586015697", "vsn": "99362", "desc": "HAMMOCK PILLOW", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 5, "u": 0, "ytd": 66.53, "ytdly": 25569.78, "stores": 0, "instock": null, "oh": 6}, {"num": "586015711", "vsn": "99519", "desc": "KIJARO DUAL LOCK CHR", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 0, "lwly": 52, "u": 0, "ytd": -37.48, "ytdly": 2079.99, "stores": 0, "instock": null, "oh": 30}, {"num": "586045375", "vsn": "99531", "desc": "KIJARO ULTRALITE COT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 68.74, "ytdly": 153.95, "stores": 0, "instock": null, "oh": 4}, {"num": "586130591", "vsn": "99012", "desc": "ROK-IT CHAIR", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 0, "lwly": 0, "u": 0, "ytd": -20.24, "ytdly": 1416, "stores": 0, "instock": null, "oh": 0}, {"num": "586131503", "vsn": "99213", "desc": "ULTRALIGHT HAMMOCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -25, "ytdly": -45.97, "stores": 0, "instock": null, "oh": 4}, {"num": "586963177", "vsn": "99556", "desc": "1P HAMMOCK-SOLID", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 5.01, "ytdly": 52.93, "stores": 0, "instock": null, "oh": 2}, {"num": "586963180", "vsn": "99557", "desc": "EQUIP JACQUARD SWING", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 164.84, "ytdly": 127.96, "stores": 0, "instock": null, "oh": 4}, {"num": "586963181", "vsn": "99354", "desc": "2P HAMMOCK SOLID", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 15, "ytdly": 150.26, "stores": 0, "instock": null, "oh": 20}, {"num": "586963182", "vsn": "99558", "desc": "PHOTO REAL HAMMOCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 24.84, "ytdly": -15.52, "stores": 0, "instock": null, "oh": 0}, {"num": "586963183", "vsn": "99559", "desc": "PHOTO REAL HAMMOCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 64.68, "ytdly": 159.78, "stores": 0, "instock": null, "oh": 0}, {"num": "587074847", "vsn": "99558", "desc": "PHOTO REAL HAMMOCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -12.42, "ytdly": 0, "stores": 0, "instock": null, "oh": 0}, {"num": "587452224", "vsn": "54020", "desc": "KIJARO DUAL LOCK CHR", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 0, "lwly": 0, "u": 0, "ytd": -80, "ytdly": 0, "stores": 0, "instock": null, "oh": 0}, {"num": "594805871", "vsn": "99569", "desc": "TIE DYE HAMMOCK-MAGE", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 79, "ytdly": 89, "stores": null, "instock": null, "oh": null}, {"num": "594805872", "vsn": "99570", "desc": "TIE DYE HAMMOCK-GREE", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 79, "ytdly": 122.5, "stores": null, "instock": null, "oh": null}, {"num": "594805873", "vsn": "99571", "desc": "TIE DYE HAMMOCK-BLUE", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 60, "ytdly": 109.5, "stores": null, "instock": null, "oh": null}, {"num": "594805875", "vsn": "99575", "desc": "HAMMOCK BUNDLE", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -50, "ytdly": -58, "stores": 0, "instock": null, "oh": 3}, {"num": "595716946", "vsn": "99579", "desc": "PONCHO BLANKET", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -96.25, "ytdly": 43, "stores": 0, "instock": null, "oh": 0}, {"num": "596813083", "vsn": "99122", "desc": "KJ DUALLOCK XXL BLK", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 0, "lwly": 0, "u": 0, "ytd": 228.5, "ytdly": 251.88, "stores": 0, "instock": null, "oh": 0}, {"num": "596813087", "vsn": "99009", "desc": "KIJARO ROK-IT CHAIR", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 20, "lwly": 35, "u": 1, "ytd": 39.98, "ytdly": 180.35, "stores": 0, "instock": null, "oh": 0}, {"num": "596874219", "vsn": "99726", "desc": "RECYCL HMK SOLID", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -11.99, "ytdly": 404.44, "stores": 0, "instock": null, "oh": 1}, {"num": "596874220", "vsn": "99731", "desc": "EQUIP 2P PRINT HMK", "cat": "CAMPING SLEEP", "lw": 95, "lwly": 14328.28, "u": 13, "ytd": 305816.26, "ytdly": 968488.73, "stores": 0, "instock": null, "oh": 159}, {"num": "596874221", "vsn": "99725", "desc": "EQUIP HMK STAND", "cat": "CAMPING SLEEP", "lw": 6467.81, "lwly": 4108.27, "u": 81, "ytd": 550853.13, "ytdly": 530767.04, "stores": 1066, "instock": 0.99022, "oh": 2556}, {"num": "596880168", "vsn": "99728", "desc": "EQUIP 1P PRINT HMK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 57.7, "ytdly": 175.51, "stores": 0, "instock": null, "oh": 8}, {"num": "596880172", "vsn": "99727", "desc": "EQUIP 1P SOLID HMK", "cat": "CAMPING SLEEP", "lw": 11, "lwly": 17198.56, "u": 1, "ytd": 161072.59, "ytdly": 1776956.96, "stores": 0, "instock": null, "oh": 121}, {"num": "596880189", "vsn": "99735", "desc": "KIJARO ULTRA COT", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": -39.5, "ytdly": 25, "stores": null, "instock": null, "oh": null}, {"num": "596880448", "vsn": "99722", "desc": "KIJARO CAMP BLANKET", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 53.98, "ytdly": 372.91, "stores": 0, "instock": null, "oh": 10}, {"num": "596926484", "vsn": "99731", "desc": "2P HAMMOCK PRINT", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": -59.8, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "597353097", "vsn": "99776", "desc": "EQUIP MOSQUITO HMK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 22.02, "ytdly": 505.66, "stores": 0, "instock": null, "oh": 1}, {"num": "597961038", "vsn": "99763", "desc": "2P HAMMOCK PRINT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 93.32, "ytdly": 57.62, "stores": 0, "instock": null, "oh": 7}, {"num": "597961039", "vsn": "99764", "desc": "2P HAMMOCK SOLID", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 46.28, "ytdly": 106.64, "stores": 0, "instock": null, "oh": 1}, {"num": "597961040", "vsn": "99758", "desc": "2P HAMMOCK-PRINT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 75, "ytdly": 36.88, "stores": 0, "instock": null, "oh": 2}, {"num": "598003355", "vsn": "99765", "desc": "1P HMK PRNT TROPIC", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -28.1, "ytdly": -4.64, "stores": 0, "instock": null, "oh": 0}, {"num": "598003356", "vsn": "99766", "desc": "1P HMK SLD PEACH/GRN", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -42.84, "ytdly": 210.04, "stores": 0, "instock": null, "oh": 1}, {"num": "598003360", "vsn": "99761", "desc": "1P MULTI-C DARK/HOT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 86.94, "ytdly": 325.72, "stores": 0, "instock": null, "oh": 19}, {"num": "599089081", "vsn": "99740", "desc": "AVOCADO HMMK CHAIR", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 31, "ytdly": 98, "stores": 0, "instock": null, "oh": 0}, {"num": "599089103", "vsn": "99739", "desc": "MACRAME HMK CHR BLUE", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 19.98, "ytdly": 299.18, "stores": 0, "instock": null, "oh": 2}, {"num": "651685115", "vsn": "99947", "desc": "1P HAMMOCK RED", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -10, "ytdly": 60, "stores": 0, "instock": null, "oh": 0}, {"num": "651685116", "vsn": "99948", "desc": "1P HAMMOCK BLUE", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -0.05, "ytdly": 124.82, "stores": 0, "instock": null, "oh": 3}, {"num": "651829734", "vsn": "99949", "desc": "1P HAMMOCK GREEN", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": -7, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "658499027", "vsn": "97711", "desc": "STRAPS", "cat": "CAMPING SLEEP", "lw": 414.22, "lwly": 389.48, "u": 28, "ytd": 142139.76, "ytdly": 147830.57, "stores": 1066, "instock": 0.99075, "oh": 5299}, {"num": "665312257", "vsn": "113402", "desc": "2P HAMMOCK GROOVY", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 7462.36, "u": 0, "ytd": 189598.56, "ytdly": 702489.33, "stores": 0, "instock": null, "oh": 86}, {"num": "667222108", "vsn": "99731", "desc": "2P HAMMOCK PRINT", "cat": "CAMPING SLEEP", "lw": -11, "lwly": 0, "u": -1, "ytd": 1.5, "ytdly": 0, "stores": 0, "instock": null, "oh": 0}, {"num": "669505974", "vsn": "11340", "desc": "EQUIP 2P HAMMOCK", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": -26.5, "ytdly": 0, "stores": 0, "instock": null, "oh": 0}, {"num": "679397379", "vsn": "124334", "desc": "COMFORT CLICK", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 36716.35, "lwly": 0, "u": 740, "ytd": 4406112.02, "ytdly": 0, "stores": 3739, "instock": 0.98456, "oh": 23212}, {"num": "679397753", "vsn": "124354", "desc": "COMFORT CLICK XL", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 16716.59, "lwly": 0, "u": 283, "ytd": 2231288.36, "ytdly": 0, "stores": 2585, "instock": 0.99033, "oh": 15369}, {"num": "680922498", "vsn": "131062", "desc": "1P HMK SOLID", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 630284.58, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "680922500", "vsn": "131102", "desc": "2P HMK - PRINT", "cat": "CAMPING SLEEP", "lw": 1510.61, "lwly": 0, "u": 43, "ytd": 227552.34, "ytdly": 0, "stores": 1066, "instock": 0.99652, "oh": 4936}, {"num": "680922502", "vsn": "131072", "desc": "1P HMK PRINT", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 485569.48, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "680922511", "vsn": "131092", "desc": "2P HMK - SOLID", "cat": "CAMPING SLEEP", "lw": null, "lwly": null, "u": null, "ytd": 192966.97, "ytdly": 0, "stores": null, "instock": null, "oh": null}, {"num": "683611762", "vsn": "13109", "desc": "2P HMK - SOLID", "cat": "CAMPING SLEEP", "lw": 2825.17, "lwly": 0, "u": 93, "ytd": 76007.73, "ytdly": 0, "stores": 1066, "instock": 0.99611, "oh": 4665}, {"num": "683611833", "vsn": "13110", "desc": "2P HMK - PRINT", "cat": "CAMPING SLEEP", "lw": 0, "lwly": 0, "u": 0, "ytd": 6716.99, "ytdly": 0, "stores": 0, "instock": null, "oh": 0}, {"num": "683611834", "vsn": "13107", "desc": "1P HMK PRINT", "cat": "CAMPING SLEEP", "lw": 5874.16, "lwly": 0, "u": 194, "ytd": 136979.85, "ytdly": 0, "stores": 2771, "instock": 0.9966, "oh": 10647}, {"num": "683611835", "vsn": "13106", "desc": "1P HMK SOLID", "cat": "CAMPING SLEEP", "lw": 13917.77, "lwly": 0, "u": 551, "ytd": 268305.17, "ytdly": 0, "stores": 2771, "instock": 0.99423, "oh": 12234}, {"num": "685243801", "vsn": "125684", "desc": "EQP CHAIR COWBOYS", "cat": "CAMPING CHAIRS AND STADIUM SEATS", "lw": 119.96, "lwly": 0, "u": 2, "ytd": 6051.06, "ytdly": 0, "stores": 47, "instock": 1, "oh": 288}, {"num": "691816243", "vsn": "None", "desc": "LINEBACKER CHAIR", "cat": null, "lw": null, "lwly": null, "u": null, "ytd": 119.96, "ytdly": 0, "stores": null, "instock": null, "oh": null}], "mkt": {"weeks": [{"wk": 1, "sales": 75.98, "units": 2, "orders": 2, "ly": 0}, {"wk": 2, "sales": 145.98, "units": 3, "orders": 3, "ly": 0}, {"wk": 3, "sales": 219.98, "units": 4, "orders": 3, "ly": 50.0}, {"wk": 4, "sales": 137.99, "units": 2, "orders": 2, "ly": 390.0}, {"wk": 5, "sales": 674.24, "units": 13, "orders": 12, "ly": 100.0}, {"wk": 6, "sales": 1391.78, "units": 27, "orders": 17, "ly": 0}, {"wk": 7, "sales": 1640.31, "units": 28, "orders": 25, "ly": 50.0}, {"wk": 8, "sales": 1406.77, "units": 30, "orders": 27, "ly": 70.0}, {"wk": 9, "sales": 1449.78, "units": 31, "orders": 27, "ly": 100.0}, {"wk": 10, "sales": 2212.39, "units": 55, "orders": 35, "ly": 50.0}, {"wk": 11, "sales": 1589.29, "units": 29, "orders": 27, "ly": 100.0}, {"wk": 12, "sales": 3390.14, "units": 68, "orders": 54, "ly": 150.0}, {"wk": 13, "sales": 3309.12, "units": 69, "orders": 50, "ly": 260.0}, {"wk": 14, "sales": 2564.58, "units": 49, "orders": 34, "ly": 450.0}, {"wk": 15, "sales": 3340.63, "units": 59, "orders": 44, "ly": 560.0}, {"wk": 16, "sales": 3658.81, "units": 79, "orders": 53, "ly": 80.0}, {"wk": 17, "sales": 3204.06, "units": 63, "orders": 47, "ly": 280.0}, {"wk": 18, "sales": 6414.66, "units": 125, "orders": 91, "ly": 150.0}, {"wk": 19, "sales": 6852.01, "units": 140, "orders": 94, "ly": 350.0}, {"wk": 20, "sales": 3846.68, "units": 73, "orders": 53, "ly": 370.0}, {"wk": 21, "sales": 4342.41, "units": 91, "orders": 81, "ly": 280.0}, {"wk": 22, "sales": 2857.06, "units": 60, "orders": 49, "ly": 120.0}, {"wk": 23, "sales": 2848.07, "units": 59, "orders": 48, "ly": 769.0}, {"wk": 24, "sales": 4262.15, "units": 86, "orders": 66, "ly": 756.0}, {"wk": 25, "sales": 2805.81, "units": 54, "orders": 38, "ly": 580.0}, {"wk": 26, "sales": 3100.74, "units": 57, "orders": 49, "ly": 278.0}, {"wk": 27, "sales": 2337.37, "units": 43, "orders": 33, "ly": 700.0}, {"wk": 28, "sales": 3182.52, "units": 60, "orders": 43, "ly": 570.0}, {"wk": 29, "sales": 2680.01, "units": 55, "orders": 38, "ly": 469.12}, {"wk": 30, "sales": 2453.69, "units": 52, "orders": 42, "ly": 319.12}, {"wk": 31, "sales": 3232.36, "units": 57, "orders": 35, "ly": 230.0}, {"wk": 32, "sales": 3484.86, "units": 65, "orders": 53, "ly": 490.0}, {"wk": 33, "sales": 3419.18, "units": 58, "orders": 46, "ly": 100.0}, {"wk": 34, "sales": 2001.39, "units": 38, "orders": 28, "ly": 230.0}, {"wk": 35, "sales": 1502.71, "units": 32, "orders": 23, "ly": 260.0}, {"wk": 36, "sales": 2649.84, "units": 44, "orders": 31, "ly": 580.0}, {"wk": 37, "sales": 1786.37, "units": 39, "orders": 30, "ly": 540.0}, {"wk": 38, "sales": 2282.55, "units": 41, "orders": 31, "ly": 220.0}, {"wk": 39, "sales": 1385.97, "units": 24, "orders": 22, "ly": 0}, {"wk": 40, "sales": 1294.97, "units": 25, "orders": 19, "ly": 245.0}, {"wk": 41, "sales": 2974.3, "units": 69, "orders": 48, "ly": 270.0}, {"wk": 42, "sales": 3344.85, "units": 73, "orders": 54, "ly": 0}, {"wk": 43, "sales": 1783.98, "units": 44, "orders": 35, "ly": 0}, {"wk": 44, "sales": 3683.84, "units": 72, "orders": 56, "ly": 0}, {"wk": 45, "sales": 3137.42, "units": 55, "orders": 46, "ly": 0}], "cat": [["Camping Chairs", 99829.99], ["Hammock Stands", 4564.45], ["Hammocks", 2970.51], ["Mosquito Nets", 2950.3], ["Hammock Accessories", 1877.65], ["Hanging Chairs", 1415.76], ["Stadium Seats & Cushions", 928.86], ["Beach Chairs", 900], ["Outdoor Lounge Chairs", 527.14], ["Picnic Blankets & Mats", 230], ["Folding & Stacking Chairs", 89.95], ["#N/A", 74.99]], "top": [["Kijaro Dual Lock Chair - Maldives Blue", 6, 300], ["Kijaro Dual Lock Pro Chair - Custom - NFL - Green Bay Packers", 3, 209.97], ["Kijaro Coast Tidal Wave Chair - 5 Position TALL - Print - Ionian Turquoise Heathered Print", 2, 170], ["Trimount Sherpa Cozy Chair - Black Back/Cream Sherpa", 2, 149.98], ["Kijaro Dual Lock Pro - MLB - Los Angeles Dodgers", 2, 140], ["Equip Basecamp Chair (2-Pack Bundle) - Teal & Cocoa", 2, 140], ["Kijaro Dual Lock Pro Chair - Custom - NFL - Denver Broncos", 2, 139.98], ["Kijaro Dual Lock Pro Chair - Custom - NFL - Carolina Panthers", 2, 139.98]]}, "restate": {"wk": "44", "old": 60193.43, "new": 60225.43}, "missingCat": [{"item": "99136", "desc": "Kijaro Duo Chair - Hallett Peak Gray", "date": "Nov 30", "amt": 74.99}], "dates": "Sat Dec 5 \u2013 Fri Dec 11, 2026"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f$=n=>n==null?"—":n<0?"−"+f$(-n):(Math.abs(n)>=1e6?"$"+(n/1e6).toFixed(2)+"M":Math.abs(n)>=1e3?"$"+(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":"$"+n.toFixed(2));
+const fN=n=>n==null?"—":Math.round(n).toLocaleString("en-US");
+const fP=n=>n==null?"—":(n*100).toFixed(1)+"%";
+const fD=(n,d=1)=>n==null?"—":n.toFixed(d);
+const chg=(v,ly)=>{ if(v==null)return '<span class="muted">n/m</span>';
+  if(ly!=null&&ly<=0)return '<span class="muted">n/m</span>';
+  const c=v>=0?"up":"down"; const s=Math.abs(v)>=10?(v>0?"+":"−")+Math.round(Math.abs(v)+1)+"×":(v>0?"+":"−")+Math.abs(v*100).toFixed(0)+"%";
+  return `<span class="${c}">${s}</span>`;};
+const chgB=v=>v==null?'<span class="muted">n/m</span>':`<span class="${v>=0?"up":"down"}">${v>=0?"+":"−"}${(Math.abs(v)/100).toFixed(1)} pts</span>`;
+const tile=(l,n,c)=>`<div class="card kpi"><div class="label">${l}</div><div class="num">${n}</div><div class="cap">${c}</div></div>`;
+const fmtMetric=(m,v)=>{
+  if(v==null)return"—";
+  if(/%/.test(m))return fP(v);
+  if(/Sales|\$|Receipts|Inventory at|Return/.test(m)&&!/Per Traited/.test(m))return f$(v);
+  if(/Per Traited|AUR/.test(m))return /Units/.test(m)?fD(v,3):"$"+v.toFixed(2);
+  if(/Units|Placements/.test(m))return fN(v);
+  return fD(v,2);
+};
+
+const K=D.kpi, PER=["LW","L4W","L13W","YTD"], CATS=["Overall","Hammocks","Chairs"];
+const HEAD={"POS Sales":"SALES","IMU %":"PROFITABILITY","Store Retail Turns":"INVENTORY EFFICIENCY","Repl Instock %":"REPLENISHMENT"};
+const g=(c,m,p)=>(K[c][m]&&K[c][m][p])||[null,null,null];
+const isPct=m=>/%/.test(m);
+const vs=(m,t)=>isPct(m)?chgB(t[2]):chg(t[2],t[1]);
+const pctOf=v=>Math.round(v*100);
+const wk=D.week.match(/week \d{4}(\d\d)/)[1].replace(/^0/,"");
+
+// ---------- Cover ----------
+const s=g("Overall","POS Sales","LW"), u=g("Overall","POS Units","LW"), ins=g("Overall","Repl Instock %","LW"), y=g("Overall","POS Sales","YTD");
+const items=D.items.slice().sort((a,b)=>(b.lw||0)-(a.lw||0));
+const top=items[0];
+$("coverTitle").textContent=`Week ${wk}: sales ${s[2]>=0?"up":"down"} ${Math.abs(pctOf(s[2]))}% on last year`;
+$("coverSub").textContent=`${D.dates}. POS sales were ${f$(s[0])} against ${f$(s[1])} last year. ${top.desc.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())} led with ${f$(top.lw)}${top.lwly?"":", an item Walmart didn’t carry last year"}.`;
+$("heroKpis").innerHTML=
+  tile("POS sales LW",f$(s[0]),`${chg(s[2],s[1])} vs LY (${f$(s[1])})`)+
+  tile("POS units LW",fN(u[0]),`${chg(u[2],u[1])} vs LY (${fN(u[1])})`)+
+  tile("Repl in-stock LW",fP(ins[0]),`${chgB(ins[2])} vs LY (${fP(ins[1])})`)+
+  tile("POS sales YTD",f$(y[0]),`${chg(y[2],y[1])} vs LY (${f$(y[1])})`);
+
+// ---------- Scorecard ----------
+let cat="Overall", per="LW";
+const tabs=(el,list,cur,fn)=>{el.innerHTML=list.map(x=>`<button class="tab" aria-pressed="${x===cur}" data-v="${esc(x)}">${esc(x)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));};
+function score(){
+  tabs($("catTabs"),CATS,cat,v=>{cat=v;score();});
+  tabs($("perTabs"),PER,per,v=>{per=v;score();});
+  const a=g(cat,"POS Sales",per),b=g(cat,"POS Units",per),c=g(cat,"AUR",per),d=g(cat,"Repl Instock %",per);
+  $("scoreKpis").innerHTML=tile(`POS sales ${per}`,f$(a[0]),`${vs("POS Sales",a)} vs LY (${f$(a[1])})`)+
+    tile(`POS units ${per}`,fN(b[0]),`${vs("POS Units",b)} vs LY (${fN(b[1])})`)+
+    tile(`AUR ${per}`,c[0]==null?"—":"$"+c[0].toFixed(2),`${vs("AUR",c)} vs LY (${c[1]==null?"—":"$"+c[1].toFixed(2)})`)+
+    tile(`Repl in-stock ${per}`,fP(d[0]),`${vs("Repl Instock %",d)} vs LY (${fP(d[1])})`);
+  let h=`<thead><tr><th>Metric</th>`+PER.map(p=>["TY","LY","VS LY"].map(x=>`<th class="${p===per?"sel":""}">${p} ${x}</th>`).join("")).join("")+`</tr></thead><tbody>`;
+  for(const m of D.order){
+    if(Object.values(HEAD).includes(m))continue;
+    if(HEAD[m])h+=`<tr class="grp"><td colspan="13">${HEAD[m]}</td></tr>`;
+    h+=`<tr><td>${esc(m)}</td>`+PER.map(p=>{const t=g(cat,m,p);const c=p===per?' class="sel"':"";
+      return `<td${c}>${fmtMetric(m,t[0])}</td><td${c}>${fmtMetric(m,t[1])}</td><td${c}>${t[2]==null?"—":vs(m,t)}</td>`;}).join("")+`</tr>`;
+  }
+  $("scoreTable").innerHTML=h+"</tbody>";
+}
+score();
+const ly=g("Overall","Repl Instock %","YTD");
+$("scoreTitle").textContent=`In-stock is ${fP(ins[0])} for the week. The year still lags at ${fP(ly[0])}.`;
+
+// ---------- Season chart ----------
+function barChart(svg,rows,opt){
+  const W=640,H=opt.h,L=48,R=8,T=12,B=26,n=rows.length,bw=(W-L-R)/n;
+  const max=Math.max(...rows.map(r=>Math.max(r.ty||0,opt.ly?(r.ly||0):0)))*1.08;
+  const sy=v=>T+(H-T-B)*(1-v/max);
+  const ticks=4; let o="";
+  for(let i=0;i<=ticks;i++){const v=max/ticks*i;o+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="${opt.grid}" stroke-width="1"/><text x="${L-6}" y="${sy(v)+3}" text-anchor="end" style="fill:${opt.txt}">${v===0?"$0":f$(v).replace(/\.\d+K/,"K")}</text>`;}
+  const peak=rows.reduce((m,r,i)=>(r.ty||0)>(rows[m].ty||0)?i:m,0);
+  rows.forEach((r,i)=>{const x=L+i*bw+bw*.15,w=bw*.7;
+    if(r.ty!=null)o+=`<rect data-i="${i}" x="${x}" y="${sy(r.ty)}" width="${w}" height="${sy(0)-sy(r.ty)}" rx="1.5" fill="${i===peak?"var(--gold-deep)":"var(--gold)"}" stroke="var(--ink)" stroke-width=".8" style="cursor:pointer"/>`;
+    o+=`<rect data-i="${i}" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" style="cursor:pointer"/>`;
+    if(i%opt.every===0)o+=`<text x="${L+i*bw+bw/2}" y="${H-10}" text-anchor="middle" style="fill:${opt.txt}">${esc(r.wk)}</text>`;});
+  if(opt.ly){const pts=rows.map((r,i)=>r.ly==null?null:`${L+i*bw+bw/2},${sy(r.ly)}`).filter(Boolean).join(" ");
+    o+=`<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;}
+  
+  svg.innerHTML=o;
+  svg.querySelectorAll("rect[data-i]").forEach(el=>el.onclick=()=>opt.tap(rows[+el.dataset.i]));
+}
+const W=D.weeks;
+barChart($("trendChart"),W,{h:260,ly:true,every:4,grid:"#E0DFDF",txt:"var(--ink)",
+  tap:r=>$("trendDetail").innerHTML=`<b>Week ${esc(r.wk)}</b> (ends ${esc(r.end)}): TY ${f$(r.ty)}, LY ${f$(r.ly)}${r.ty!=null?`, ${chg(r.ty/r.ly-1,r.ly)} vs LY`:""}. In-stock ${fP(r.instock)}.`});
+const done=W.filter(r=>r.ty!=null), nxt=W.filter(r=>r.ty==null), lyPeak=nxt.reduce((m,r)=>(r.ly||0)>(m.ly||0)?r:m,nxt[0]);
+const pk=done.reduce((m,r)=>r.ty>m.ty?r:m,done[0]);
+$("seasonTitle").textContent=`Year to date, sales are ${y[2]>=0?"up":"down"} ${Math.abs(pctOf(y[2]))}% on last year. The holiday weeks are next.`;
+$("seasonSub").textContent=`This year peaked in week ${pk.wk} (ends ${pk.end}) at ${f$(pk.ty)}. Last year’s biggest week still ahead is week ${lyPeak.wk} (ends ${lyPeak.end}) at ${f$(lyPeak.ly)}.`;
+
+// ---------- Items ----------
+const CMAP={"Overall":null,"Hammocks":"CAMPING SLEEP","Chairs":"CAMPING CHAIRS AND STADIUM SEATS"};
+let icat="Overall", showAll=false;
+function itemsT(){
+  tabs($("itemTabs"),CATS,icat,v=>{icat=v;itemsT();});
+  const inCat=items.filter(r=>!CMAP[icat]||r.cat===CMAP[icat]); const rows=showAll?inCat:inCat.filter(r=>r.lw>0);
+  let h=`<thead><tr><th>Item</th><th class="sel">Sales LW</th><th>LY</th><th>VS LY</th><th>Units LW</th><th>Sales YTD</th><th>YTD LY</th><th>In-stock LW</th><th>Stores</th><th>On hand</th></tr></thead><tbody>`;
+  for(const r of rows){
+    const v=(r.lw!=null&&r.lwly)?r.lw/r.lwly-1:null, flag=r.stores&&r.instock!=null&&r.instock<.9;
+    h+=`<tr${flag?' class="flag"':""}><td class="desc">${esc(r.desc)}<span class="sm">${esc(r.num)}${r.vsn&&r.vsn!=="None"?" · VSN "+esc(r.vsn):""}</span></td><td class="sel">${f$(r.lw)}</td><td>${f$(r.lwly)}</td><td>${r.lw==null?"—":chg(v,r.lwly||0)}</td><td>${fN(r.u)}</td><td>${f$(r.ytd)}</td><td>${f$(r.ytdly)}</td><td>${fP(r.instock)}</td><td>${fN(r.stores)}</td><td>${fN(r.oh)}</td></tr>`;
+  }
+  $("itemTable").innerHTML=h+"</tbody>";
+  $("itemMore").textContent=showAll?`Show only items that sold last week`:`Show all ${inCat.length} items, including ones with no sales last week`;
+  $("itemMore").onclick=()=>{showAll=!showAll;itemsT();};
+}
+itemsT();
+const sold=items.filter(r=>r.lw>0), top3=sold.slice(0,3).reduce((a,r)=>a+r.lw,0);
+$("itemTitle").textContent=`Three items made ${Math.round(top3/s[0]*100)}% of last week’s sales.`;
+
+// ---------- Notes ----------
+const icon={warn:'<path d="M12 4l9 16H3z M12 10v4 M12 17v.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16 M9 3v4 M15 3v4"/>',tag:'<path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.5"/>',up:'<path d="M4 18l6-6 4 4 6-8"/><path d="M15 8h5v5"/>'};
+const note=(bg,ic,l,t)=>`<div class="card row"><div class="tile" style="background:${bg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${icon[ic]}</svg></div><div><div class="label">${l}</div><div style="margin-top:4px">${t}</div></div></div>`;
+const r=D.restate, ch=g("Chairs","POS Sales","LW"), hm=g("Hammocks","POS Sales","LW"), mc=D.missingCat[0];
+$("notes").innerHTML=
+  note("var(--gold-soft)","cal","Holiday ahead",`Last year week ${lyPeak.wk} sold ${f$(lyPeak.ly)}, the biggest of the weeks still ahead. Check stock on the top items before then.`)+
+  note("#FDECE4","warn","Hammocks down",`Hammocks sold ${f$(hm[0])} last week, ${hm[2]>=0?"up":"down"} ${Math.abs(pctOf(hm[2]))}% on last year’s ${f$(hm[1])}. Chairs carried the week at ${f$(ch[0])}.`)+
+  note("var(--sage)","up","Week ${r.wk} restated".replace("${r.wk}",esc(r.wk)),`Walmart moved week ${esc(r.wk)} sales from $${r.old.toLocaleString("en-US",{minimumFractionDigits:2})} to $${r.new.toLocaleString("en-US",{minimumFractionDigits:2})}, a change of $${(r.new-r.old).toFixed(2)}. The report uses the new number.`)+
+  note("var(--stone-2)","tag","Missing category",`${esc(mc.desc)} (${esc(mc.item)}) has no category in the Reference tab, so its ${esc(mc.date)} marketplace sale of ${f$(mc.amt)} shows as #N/A.`);
+
+// ---------- Marketplace ----------
+const M=D.mkt, mw=M.weeks.map(x=>({wk:String(x.wk).padStart(2,"0"),ty:x.sales,units:x.units,orders:x.orders})), last=M.weeks[M.weeks.length-1], prev=M.weeks[M.weeks.length-2];
+const ytdM=M.weeks.reduce((a,x)=>a+x.sales,0), ytdO=M.weeks.reduce((a,x)=>a+x.orders,0);
+$("mktTitle").textContent=`Marketplace sold ${f$(last.sales)} in week ${last.wk}, ${last.sales>=prev.sales?"up":"down"} ${Math.abs(Math.round((last.sales/prev.sales-1)*100))}% on the week before.`;
+$("mktSub").textContent=`${fN(ytdO)} orders and ${f$(ytdM)} this year. Camping chairs make up ${Math.round(M.cat[0][1]/ytdM*100)}% of it.`;
+const it=t=>`<div class="card ink kpi" style="border:1.5px solid var(--gray)"><div class="label" style="color:var(--gold)">${t[0]}</div><div class="num">${t[1]}</div><div class="cap">${t[2]}</div></div>`;
+$("mktKpis").innerHTML=[["Sales LW",f$(last.sales),`${chg(last.sales/prev.sales-1,prev.sales)} vs prior week (${f$(prev.sales)})`],
+  ["Orders LW",fN(last.orders),`<span class="muted">Prior week ${fN(prev.orders)}</span>`],
+  ["Units LW",fN(last.units),`<span class="muted">Prior week ${fN(prev.units)}</span>`],
+  ["Sales YTD",f$(ytdM),`<span class="muted">${fN(ytdO)} orders since Jan 31</span>`]].map(it).join("");
+barChart($("mktChart"),mw,{h:220,ly:false,every:4,grid:"#4A4B4A",txt:"var(--stone-2)",
+  tap:x=>$("mktDetail").innerHTML=`<b>Week ${esc(x.wk)}</b>: ${f$(x.ty)} from ${fN(x.orders)} orders, ${fN(x.units)} units.`});
+const cmax=M.cat[0][1];
+$("mixBars").innerHTML=M.cat.filter(c=>c[1]/ytdM>=.005).map(c=>`<div class="bar-row" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em"><span>${esc(c[0])}</span><div class="bar-track"><div class="bar-fill" style="width:${c[1]/cmax*100}%"></div></div><span style="text-align:right">${c[1]/ytdM<.01?fP(c[1]/ytdM):Math.round(c[1]/ytdM*100)+"%"}</span></div>`).join("");
+const tmax=M.top[0][2];
+$("mktTop").innerHTML=M.top.slice(0,6).map(t=>`<div><div style="font-size:14px">${esc(t[0])}</div><div class="bar-row" style="grid-template-columns:minmax(0,1fr) 9em;margin-top:4px"><div class="bar-track"><div class="bar-fill" style="width:${t[2]/tmax*100}%"></div></div><span style="text-align:right;font-size:13px">${fN(t[1])} units · ${f$(t[2])}</span></div></div>`).join("");
+
+}
+</script>
+</body>
+</html>
